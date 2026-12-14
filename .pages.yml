@@ -457,6 +457,7 @@ content:
     format: yaml-frontmatter
     fields:
       - { name: title, label: 页面标题, type: string, hidden: true }
+      - { name: description, label: 页面描述, type: text }
       - { name: layout, label: 布局, type: string, default: page, hidden: true }
       - { name: sidebar, label: 显示侧边栏, type: boolean, default: false, hidden: true }
       - { name: isHome, label: 是否为首页, type: boolean, default: true, hidden: true }

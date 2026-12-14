@@ -1,5 +1,6 @@
 ---
 title: 梦幻之屿
+description: 梦幻之屿是 Minecraft Java 版正版公益空岛服。来挑一座岛和朋友一起建家，查阅入服教程、玩法攻略、合成表和社区活动。
 layout: page
 sidebar: false
 isHome: true
