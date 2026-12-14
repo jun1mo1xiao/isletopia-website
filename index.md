@@ -7,7 +7,7 @@ isHome: true
 intro:
   title: 你好，欢迎来到梦幻之屿
   text: |-
-    梦幻之屿是一个公益运营的 Minecraft Java 版正版空岛服务器。社区始于 2015 年，空岛世界从 2020 年延续至今。你可以从一棵树开始，搭起第一台刷石机，也可以约上朋友合建村庄、挑战水下生存。按 G 键打开岛屿菜单，选好玩法，就能创建自己的第一座岛。
+    梦幻之屿是一个公益运营的 Minecraft Java 版正版空岛服务器。社区始于 2015 年，空岛世界从 2020 年延续至今。你可以从一棵树开始，搭起第一台刷石机，也可以约上朋友合建村庄、挑战水下生存。按 G 键，在「岛屿菜单」里选择「创建岛屿」，就能挑选第一座岛的玩法。
   image: /images/home-intro.jpg
   link: /about
   linkText: 查看服务器简介
@@ -15,18 +15,30 @@ intro:
 features:
   title: 特色玩法
   items:
-    - img: /images/guide-image.png
+    - img: /images/features/oak_sapling.png
       title: 经典空岛
-      desc: 从一棵树、两桶水和一桶熔岩起步。自己安排扩建和生电进度，也可以跟着空岛挑战熟悉资源获取。
-    - img: /images/1789286456151.png
+      link: /wiki/空岛类型/经典空岛
+      desc: 从一棵树、两桶水和一桶熔岩起步。自己设计刷石机和农场，也可以跟着空岛挑战熟悉资源获取。
+    - img: /images/features/iron_pickaxe.png
       title: 单方块空岛
+      link: /wiki/空岛类型/单方块空岛
       desc: 挖掉脚下的方块，下一个就会出现。随着挖掘进度解锁不同主题和奖励，记得给动物和宝箱留出空间。
-    - img: /images/image-2.png
+    - img: /images/features/wheat.png
+      title: 四季空岛
+      link: /wiki/空岛类型/四季空岛
+      desc: 和朋友从一块麦田开始，按季种菜、钓鱼、下厨、布置村庄。完成岛上的委托，一起收集四面季节旗。
+    - img: /images/features/nautilus_shell.png
       title: 海底求生
-      desc: 从水下的一艘沉船开始，先解决呼吸和落脚点，再想办法排水、获取资源。背包与普通空岛分开。
-    - img: /images/1789286482206.png
+      link: /wiki/空岛类型/海底求生
+      desc: 从水下的一艘沉船开始，先解决呼吸和落脚点。用补给箱里的 8 块海绵排水，为第一棵树腾出地方。
+    - img: /images/features/diamond.png
       title: 困难空岛
-      desc: 没有开局物资，要靠李芒果空岛机制打通资源循环。适合喜欢研究生物生成、掉落和自动化的玩家。
+      link: /wiki/空岛类型/困难空岛
+      desc: 没有开局物资，从树和泥土开始，用李芒果机制获取材料。试着用铁砧炼出钻石，完成 50 个专家挑战。
+    - img: /images/features/egg.png
+      title: 鸡因空岛
+      link: /wiki/岛屿特性/基因鸡
+      desc: 由管理员创建。先在 8×8 的正方形草地上围好鸡舍，再用四只种鸡试配，和岛员一起收集 64 条资源品系。
   moreText: 查看全部特色玩法
   moreLink: /wiki/新手必看/特色玩法
 

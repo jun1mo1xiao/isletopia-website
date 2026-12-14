@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useData } from 'vitepress'
+import { useData, withBase } from 'vitepress'
+import { VPLink } from 'vitepress/theme'
 
 interface IntroConfig {
   title: string
@@ -21,15 +22,14 @@ const cfg = computed<IntroConfig | null>(() => frontmatter.value.intro ?? null)
       <div class="home-intro__text">
         <h2 class="home-intro__title">{{ cfg.title }}</h2>
         <p class="home-intro__para">{{ cfg.text }}</p>
-        <a class="home-intro__link" :href="cfg.link">
+        <VPLink class="home-intro__link" :href="cfg.link">
           {{ cfg.linkText }}
           <span aria-hidden="true">→</span>
-        </a>
+        </VPLink>
       </div>
-      <!-- TODO: 素材待提供，放 public/images/home-intro.jpg（透明底、不规则边缘渲染图） -->
       <img
-        :src="cfg.image"
-        alt="梦幻之屿岛屿效果图"
+        :src="withBase(cfg.image)"
+        alt="两位玩家在空岛的橡树旁采集木头"
         class="home-intro__image"
         loading="lazy"
       />

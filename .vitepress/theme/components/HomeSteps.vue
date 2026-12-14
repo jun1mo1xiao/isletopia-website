@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData } from 'vitepress'
+import { VPLink } from 'vitepress/theme'
 import CopyIp from './CopyIp.vue'
 
 interface StepCard {
@@ -57,11 +58,11 @@ const cfg = computed<StepsConfig | null>(() => frontmatter.value.steps ?? null)
           <CopyIp v-if="i === 1" class="home-steps__ip" />
 
           <template v-if="i === 2">
-            <a :href="cfg.cta.link" class="home-steps__cta">{{ cfg.cta.text }}</a>
-            <a :href="cfg.guide.link" class="home-steps__guide">
+            <VPLink :href="cfg.cta.link" class="home-steps__cta">{{ cfg.cta.text }}</VPLink>
+            <VPLink :href="cfg.guide.link" class="home-steps__guide">
               {{ cfg.guide.text }}
               <span aria-hidden="true">→</span>
-            </a>
+            </VPLink>
           </template>
         </li>
       </ol>

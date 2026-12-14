@@ -15,7 +15,7 @@ media:
     label: 图片资源
     input: public/images
     output: /images
-    extensions: [jpg, jpeg, png, webp, gif, svg]
+    extensions: [jpg, jpeg, png, webp, gif, svg, avif]
 
   # 管理组成员皮肤 PNG 专用目录（StaffCarousel.vue 的 skin 字段），站点路径 /skin/staff/<文件名>
   - name: skins
@@ -465,6 +465,7 @@ content:
                 options:
                   media: images
               - { name: title, label: 标题, type: string }
+              - { name: link, label: 对应攻略链接, type: string, required: true }
               - { name: desc, label: 描述, type: text }
           - { name: moreText, label: 查看更多文字, type: string }
           - { name: moreLink, label: 查看更多链接, type: string }

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useData } from 'vitepress'
+import { useData, withBase } from 'vitepress'
+import { VPLink } from 'vitepress/theme'
 
-// 特色玩法卡片，描述文字参考 MC 百科服务器页面（play.mcmod.cn/sv20187897）
-// TODO: 插图为占位图，正式版替换为 public/images/features/ 下的 4 张 PNG 后更新 index.md frontmatter 的 img 路径
 interface FeatureItem {
   img: string
+  link: string
   title: string
   desc: string
 }
@@ -29,23 +29,23 @@ const items = computed<FeatureItem[]>(() => cfg.value?.items ?? [])
       <h2 class="home-features__title">{{ cfg!.title }}</h2>
 
       <div class="home-features__grid">
-        <article v-for="f in items" :key="f.title" class="home-features__card">
+        <VPLink v-for="f in items" :key="f.title" :href="f.link" class="home-features__card">
           <img
-            :src="f.img"
-            :alt="f.title + ' 玩法插图'"
+            :src="withBase(f.img)"
+            alt=""
             class="home-features__image"
             loading="lazy"
           />
           <h3 class="home-features__card-title">{{ f.title }}</h3>
           <p class="home-features__card-desc">{{ f.desc }}</p>
-        </article>
+        </VPLink>
       </div>
 
       <p class="home-features__more">
-        <a class="home-features__link" :href="cfg!.moreLink">
+        <VPLink class="home-features__link" :href="cfg!.moreLink">
           {{ cfg!.moreText }}
           <span aria-hidden="true">→</span>
-        </a>
+        </VPLink>
       </p>
     </div>
   </section>
@@ -79,27 +79,46 @@ const items = computed<FeatureItem[]>(() => cfg.value?.items ?? [])
 .home-features__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 3rem;
+  gap: 1.25rem;
 }
 
-@media (min-width: 60rem) {
+@media (min-width: 48rem) {
   .home-features__grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 90rem) {
+@media (min-width: 72rem) {
   .home-features__grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
+}
+
+.home-features__card {
+  display: block;
+  padding: 1.5rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 0.75rem;
+  background: var(--vp-c-bg);
+}
+
+.home-features__card:hover,
+.home-features__card:focus-visible {
+  border-color: var(--vp-c-brand-1);
+}
+
+.home-features__card:hover .home-features__card-title,
+.home-features__card:focus-visible .home-features__card-title {
+  color: var(--vp-c-brand-1);
 }
 
 .home-features__image {
   display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-radius: 0.5rem;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .home-features__card-title {
@@ -111,7 +130,7 @@ const items = computed<FeatureItem[]>(() => cfg.value?.items ?? [])
 }
 
 .home-features__card-desc {
-  margin: 0 0 1.25rem;
+  margin: 0;
   font-size: 0.875rem;
   line-height: 1.75;
   color: var(--vp-c-text-2);
