@@ -9,7 +9,7 @@
 //   文档里的「空岛生存」产出 [空, 岛, 生, 存, 空岛, 岛生, 生存]，于是搜「空岛」
 //   「生存」这类短词、乃至任意 ≥2 字子串都能命中；单字查询靠 1-gram 兜底。
 // - ASCII 字母数字连续段切整词并 lowercase（`/Visit`、`QBot`、`4x4` → visit、qbot、4x4），
-//   单字符（a、x 之类）信息量为零，直接丢弃以压索引体积。
+//   单字母指令带斜杠保留，方便查找 /d 和 /w。其他单个字母和数字不单独入库。
 // - 其余字符（标点、emoji、全角符号、空白）一律视为分隔符，顺带阻断跨词组词。
 //
 // 高频虚词（的/是/一……几乎每页都有）在索引侧另有按文档频率的裁剪（见索引脚本），
@@ -33,10 +33,14 @@ function isASCIIWord(code: number): boolean {
   )
 }
 
+function shortCommands(text: string): string[] {
+  return Array.from(text.matchAll(/(?:^|[^a-zA-Z0-9])(\/[a-zA-Z])(?![a-zA-Z0-9_])/g), (match) => match[1])
+}
+
 /** 把任意文本切成索引/查询共用的 token 序列（HTML 已剥除的纯文本、标题、查询词均可）。 */
 export function tokenize(input: string): string[] {
-  const tokens: string[] = []
-  if (!input) return tokens
+  if (!input) return []
+  const tokens = shortCommands(input).map((cmd) => cmd.toLowerCase())
   let run = ''
   let runIsCJK = false
   const flush = () => {
@@ -72,7 +76,7 @@ export function tokenize(input: string): string[] {
  * 返回值按长度降序（长短语优先占位，避免被子串先划碎）。
  */
 export function highlightUnits(query: string): string[] {
-  const units: string[] = []
+  const units = shortCommands(query)
   const re = /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]+|[a-zA-Z0-9]+/g
   for (const m of query.matchAll(re)) {
     const u = m[0]

@@ -1,11 +1,5 @@
-// 全站搜索的查询端：加载构建期生成的倒排索引（scripts/build-search-index.mjs
-// 产出的 /search/meta.json），用 BM25 打分并生成高亮摘要。
-// 分词与索引侧共用 .vitepress/search/tokenizer.mjs，保证查询词能对上索引词。
-//
-// 加载策略：meta.json（文档表 + 倒排表，gzip 后约 180 KB）在首次搜索/空闲预热时
-// 拉取一次并缓存；text-{n}.json（页面分节原文，按 25 篇一片）只取命中文档所在
-// 的片，用于挑选最佳章节和生成 <mark> 摘要。
-
+// 构建索引和浏览器搜索共用分词器。空闲时加载文档表，搜索时按需取回命中页面的分节摘要。
+import { SEARCH_CHUNK_SIZE as CHUNK_SIZE } from '../config/search'
 import { withBase } from 'vitepress'
 import { highlightUnits, tokenize } from '../../search/tokenizer'
 
@@ -43,9 +37,6 @@ export interface SearchResult {
   score: number
 }
 
-/** 与索引脚本 scripts/build-search-index.mjs 的 CHUNK 保持一致 */
-const CHUNK_SIZE = 25
-
 // ---------- 索引加载与缓存 ----------
 
 let metaPromise: Promise<Meta> | null = null
@@ -58,6 +49,9 @@ export function loadMeta(): Promise<Meta> {
     // dev 模式下 vite 可能以 SPA fallback 返回 HTML，这里做个形状校验兜底
     if (typeof meta.n !== 'number' || !Array.isArray(meta.docs)) throw new Error('meta.json 格式不符')
     return meta
+  }).catch((error) => {
+    metaPromise = null
+    throw error
   })
   return metaPromise
 }
@@ -79,6 +73,9 @@ function loadChunk(index: number): Promise<TextChunk> {
     p = fetch(withBase(`/search/text-${index}.json`)).then(async (res) => {
       if (!res.ok) throw new Error(`text-${index}.json ${res.status}`)
       return (await res.json()) as TextChunk
+    }).catch((error) => {
+      chunkPromises.delete(index)
+      throw error
     })
     chunkPromises.set(index, p)
   }
@@ -246,6 +243,8 @@ export async function search(query: string, limit = 20): Promise<SearchResult[]>
   return top.map(({ docId, score }) => {
     const doc = meta.docs[docId]
     const textDoc = chunkMap.get(Math.floor(docId / CHUNK_SIZE))![docId % CHUNK_SIZE]
+    // 页面增删后，缓存的索引与摘要可能来自不同的构建，不能把另一篇的章节挂到当前链接。
+    if (textDoc?.u !== doc.u) return { url: doc.u, title: doc.t, anchor: null, path: [], excerpt: '', score }
     const sec = pickSection(textDoc.secs, tokens)
     const anchor = sec?.id ?? null
     const path = sec ? [sec.h2, sec.h3].filter(Boolean) : []

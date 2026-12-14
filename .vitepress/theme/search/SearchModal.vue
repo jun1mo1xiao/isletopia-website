@@ -44,15 +44,7 @@ const shortcut = parseShortcut()
 let debounceTimer: ReturnType<typeof setTimeout> | undefined
 let seq = 0 // 只采纳最后一次搜索的结果，防止慢响应覆盖新输入
 
-async function runSearch(q: string) {
-  const mySeq = ++seq
-  const trimmed = q.trim()
-  if (!trimmed) {
-    status.value = 'idle'
-    results.value = []
-    return
-  }
-  pending.value = true
+async function runSearch(trimmed: string, mySeq: number) {
   try {
     const found = await search(trimmed)
     if (mySeq !== seq) return
@@ -70,15 +62,14 @@ async function runSearch(q: string) {
 
 watch(query, (q) => {
   clearTimeout(debounceTimer)
-  if (!q.trim()) {
-    // 清空立即回空态，不等防抖
-    seq++
-    pending.value = false
-    status.value = 'idle'
-    results.value = []
-    return
-  }
-  debounceTimer = setTimeout(() => runSearch(q), 150)
+  const mySeq = ++seq
+  const trimmed = q.trim()
+  // 输入一变就清空结果，避免等待期间按回车跳到上一个关键词的页面。
+  results.value = []
+  active.value = 0
+  pending.value = !!trimmed
+  status.value = 'idle'
+  if (trimmed) debounceTimer = setTimeout(() => runSearch(trimmed, mySeq), 150)
 })
 
 watch(
@@ -107,7 +98,7 @@ function onKeydown(e: KeyboardEvent) {
     e.preventDefault()
     const delta = e.key === 'ArrowDown' ? 1 : -1
     active.value = (active.value + delta + results.value.length) % results.value.length
-  } else if (e.key === 'Enter') {
+  } else if (e.key === 'Enter' && e.target === inputEl.value) {
     const r = results.value[active.value]
     if (r) go(r)
   }
@@ -144,6 +135,8 @@ watch(
 )
 
 onBeforeUnmount(() => {
+  clearTimeout(debounceTimer)
+  seq++
   window.removeEventListener('keydown', onGlobalKey)
   document.body.style.overflow = ''
 })
@@ -189,7 +182,11 @@ onBeforeUnmount(() => {
           </div>
 
           <div ref="listEl" class="search-results">
-            <div v-if="status === 'idle'" class="search-hint">
+            <div v-if="pending" class="search-hint">
+              <p>{{ SEARCH_LOADING }}</p>
+            </div>
+
+            <div v-else-if="status === 'idle'" class="search-hint">
               <p>{{ SEARCH_TIP }}</p>
               <p class="sub">{{ SEARCH_TIP_SUB }}</p>
             </div>
@@ -202,10 +199,6 @@ onBeforeUnmount(() => {
               <template v-else>
                 <p>{{ SEARCH_ERROR }}</p>
               </template>
-            </div>
-
-            <div v-else-if="pending && !results.length" class="search-hint">
-              <p>{{ SEARCH_LOADING }}</p>
             </div>
 
             <div v-else-if="!results.length" class="search-hint">

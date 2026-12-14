@@ -19,7 +19,7 @@ import { gzipSync } from 'node:zlib'
 import { parse } from 'node-html-parser'
 import { tokenize } from './tokenizer.ts'
 // 索引范围白名单与前端共用同一份配置（唯一数据源，含搜索快捷键定义）
-import { SEARCH_SOURCES } from '../theme/config/search.ts'
+import { SEARCH_SOURCES, SEARCH_CHUNK_SIZE as CHUNK } from '../theme/config/search.ts'
 
 // BM25 参数，前端 engine.ts 从 meta 里读取同一份（k1 词频饱和、b 长度归一强度）
 const K1 = 1.2
@@ -28,8 +28,6 @@ const B = 0.75
 const W_TITLE = 10
 const W_HEADING = 4
 const W_BODY = 1
-// 每片原文包含的文档数：前端按 docId/CHUNK 定位取片
-const CHUNK = 25
 // 高频虚词裁剪：单字（1-gram）若出现在超过一半的文档（且绝对量不小），
 // 对排序几乎无贡献（IDF≈0），丢掉能省下可观的索引体积。只裁单字，bigram 全保留。
 const PRUNE_DF_RATIO = 0.5

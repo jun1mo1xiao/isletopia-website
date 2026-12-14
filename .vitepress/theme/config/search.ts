@@ -17,6 +17,9 @@ export const SEARCH_SHORTCUT: string = 'Mod+K'
 // 增删范围后需重新 docs:build；搜索快捷键与入口仅在范围内的页面可用。
 export const SEARCH_SOURCES: string[] = ['wiki', 'resources', 'events']
 
+// 每份搜索摘要文件收录的页面数，索引生成和检索定位共用。
+export const SEARCH_CHUNK_SIZE = 25
+
 // —— 界面文案：入口搜索框（SearchBox）——
 // 页面宽版（markdown 里的 <SearchBox />）
 export const SEARCH_PLACEHOLDER: string = '搜索玩法、活动、物资和指令…'
@@ -27,9 +30,9 @@ export const SEARCH_PLACEHOLDER_COMPACT: string = '点我开始搜索'
 export const SEARCH_INPUT_PLACEHOLDER: string = '输入你想搜索的关键词…'
 // 空查询时的引导提示
 export const SEARCH_TIP: string = '输入关键词，搜索 Wiki、活动和资源指南。'
-export const SEARCH_TIP_SUB: string = '支持中文词语、英文指令（如 /visit）、混合词（如 惊变空岛100天）'
-// 首次打开弹窗、索引尚在下载时
-export const SEARCH_LOADING: string = '正在加载搜索索引…'
+export const SEARCH_TIP_SUB: string = '可以搜「基因鸡」「惊变空岛100天」，也可以输入 /visit 或 /d。'
+// 查询进行中
+export const SEARCH_LOADING: string = '正在搜索…'
 // 无结果提示；{query} 为占位符，展示时替换为用户输入
 export const SEARCH_NO_RESULT: string = '没有找到与「{query}」相关的页面。'
 export const SEARCH_NO_RESULT_SUB: string = '试试更短的关键词，或换个说法。'
