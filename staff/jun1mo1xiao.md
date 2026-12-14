@@ -1,7 +1,7 @@
 ---
 name: jun1mo1xiao
 role: 新玩家指引
-bio: 专门接待刚入服的新玩家，解答入门问题、带路熟悉玩法，帮你顺利开启梦幻之屿的第一天。
+bio: 帮助新玩家入服、了解玩法，也负责核对宣传视频三连和 MCMOD 个人评分活动的参与材料。
 weight: 5
 animation:
   entrance:

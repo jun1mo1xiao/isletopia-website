@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { withBase } from 'vitepress'
 import { onMounted, ref } from 'vue'
 
 const video = ref<HTMLVideoElement>()
 
 onMounted(() => {
-  // 确保 muted 属性生效，保证浏览器允许自动播放
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   if (video.value) {
     video.value.muted = true
     video.value.play().catch(() => {})
@@ -17,12 +18,12 @@ onMounted(() => {
     <video
       ref="video"
       class="video-background__media"
-      autoplay
       muted
       loop
       playsinline
-      preload="auto"
-      src="/bg.mp4"
+      preload="none"
+      :src="withBase('/bg.mp4')"
+      :poster="withBase('/images/9c50d7c2864c2341b2acd959b6c1111415680644.webp')"
       aria-hidden="true"
     ></video>
     <div class="video-background__mask" aria-hidden="true"></div>

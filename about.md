@@ -24,3 +24,5 @@ sidebar: false
 ## 管理团队
 
 <StaffCarousel />
+
+遇到游戏问题，可以在[兔小巢](https://txc.qq.com/products/414594)提交反馈。想咨询领奖或投稿，请先看[活动一览](/events/)里的负责人和所需材料。

@@ -20,4 +20,4 @@ sidebar: false
 
 ![夕阳下的花树、草坡和玩家大合影](/images/craft-1.webp)
 
-[浏览服务器图库](/resources/gallery) · [看看玩家的建筑](/resources/works) · [加入玩家群](/join-us)
+[播放合影短片](/resources/replays#合影现场) · [浏览服务器图库](/resources/gallery) · [看看玩家的建筑](/resources/works) · [加入玩家群](/join-us)

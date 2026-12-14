@@ -89,7 +89,9 @@ function flip() {
   }, flipTotalMs())
 }
 
-onMounted(scheduleFlip)
+onMounted(() => {
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) scheduleFlip()
+})
 onUnmounted(() => {
   if (timer !== undefined) clearTimeout(timer)
   if (flipTimer !== undefined) clearTimeout(flipTimer)

@@ -1,7 +1,7 @@
 ---
 name: __FlandreScarlet
 role: 代码开发（空岛开发）
-bio: 同样负责空岛玩法开发，与团队一起打磨空岛系统，把新想法做成玩家能直接体验的内容。
+bio: 参与空岛玩法开发，和团队一起改进岛屿系统与游玩体验。
 weight: 11
 animation:
   entrance:

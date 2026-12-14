@@ -11,6 +11,7 @@
 // SSR 阶段仅渲染卡片骨架，不加载 three。
 // skinview3d 只用它的形象与渲染，动作数据换成 Blockbench 导出的
 // animations/*.animation.json（播放器见 utils/blockbenchAnimation）。
+import { withBase } from 'vitepress'
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { parseFrontmatter, type YamlValue } from '../utils/articleFeed'
 import {
@@ -59,7 +60,7 @@ function parseNumber(raw: unknown, fallback: number, min: number): number {
   const text = String(raw ?? '').trim()
   if (!text) return fallback
   const n = Number(text)
-  return Number.isFinite(n) && n >= min ? n : fallback
+  return Number.isFinite(n) && n >= min && n <= 10 ? n : fallback
 }
 
 const asRecord = (raw: unknown): Record<string, YamlValue> =>
@@ -129,7 +130,7 @@ const members: StaffMember[] = Object.values(rawModules)
       name: String(data.name || ''),
       role: String(data.role || ''),
       bio: String(data.bio || ''),
-      skin: String(data.skin || ''),
+      skin: withBase(String(data.skin || '')),
       weight: Number(data.weight) || 0,
       animation: parseAnimation(data.animation)
     }

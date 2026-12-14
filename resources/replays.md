@@ -1,12 +1,22 @@
 ---
 title: 玩家视频
-description: 在线观看乌子的雨村日常与 QiuFeng_ 的物品分类机展示，了解视频投稿方式。
+description: 回看梦幻之屿的两次合影，欣赏乌子的雨村日常与 QiuFeng_ 的物品分类机展示，了解视频投稿方式。
 sidebar: false
 ---
 
 # 玩家视频
 
-以下作品可在哔哩哔哩在线观看。本站没有可供下载的 ReplayMod 回放文件。视频中的游戏版本、岛屿建筑和玩法以拍摄时为准，加入游戏请看[入服教程](/wiki/新手必看/入服教程)。
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
+## 合影现场
+
+<video controls playsinline preload="none" style="width: 100%; aspect-ratio: 16 / 9" :src="withBase('/bg.mp4')" :poster="withBase('/images/9c50d7c2864c2341b2acd959b6c1111415680644.webp')" aria-label="梦幻之屿海边与花树下的玩家合影"></video>
+
+这段无声短片约 1 分 41 秒。从海边木栈桥开始，约在 **00:40** 切到烟花和花树下的合影。想慢慢找人，可以看[两张合影原图](/resources/photos)。
+
+下面还有三部哔哩哔哩作品。本站没有可下载的 ReplayMod 回放文件。视频里的版本和玩法以拍摄时为准，加入游戏请看[入服教程](/wiki/新手必看/入服教程)。
 
 ## 雨村日常
 
