@@ -45,6 +45,7 @@ export const SIDEBAR: DefaultTheme.Sidebar = {
         { text: '海底求生', link: '/wiki/空岛类型/海底求生' },
         { text: '惊变空岛100天🔥', link: '/wiki/空岛类型/惊变空岛100天' },
         { text: '极限生存挑战', link: '/wiki/空岛类型/极限生存挑战' },
+        { text: '四季空岛', link: '/wiki/空岛类型/四季空岛' },
         { text: '粘液科技空岛', link: '/wiki/空岛类型/粘液科技空岛' },
         { text: '特殊岛屿', link: '/wiki/空岛类型/特殊岛屿' }
       ]
@@ -60,6 +61,11 @@ export const SIDEBAR: DefaultTheme.Sidebar = {
         { text: '假日群岛', link: '/wiki/岛屿特性/假日群岛' },
         { text: '海洋世界', link: '/wiki/岛屿特性/海洋世界' },
         { text: '基因鸡', link: '/wiki/岛屿特性/基因鸡' },
+        { text: '凡家物语', link: '/wiki/岛屿特性/凡家物语' },
+        { text: '农夫乐事', link: '/wiki/岛屿特性/农夫乐事' },
+        { text: '千古乐事', link: '/wiki/岛屿特性/千古乐事' },
+        { text: '四季钓鱼', link: '/wiki/岛屿特性/四季钓鱼' },
+        { text: '家具', link: '/wiki/岛屿特性/家具' },
         { text: '无尽贪婪', link: '/wiki/岛屿特性/无尽贪婪' },
         { text: '粘液科技', link: '/wiki/岛屿特性/粘液科技' },
         { text: '淬炼', link: '/wiki/岛屿特性/淬炼' }
@@ -114,6 +120,7 @@ export const SIDEBAR: DefaultTheme.Sidebar = {
         { text: '传送牌', link: '/wiki/便利功能/传送牌' },
         { text: '云仓', link: '/wiki/便利功能/云仓' },
         { text: '岛屿管理', link: '/wiki/便利功能/岛屿管理' },
+        { text: 'SMP 领地', link: '/wiki/便利功能/领地' },
         { text: '岛屿开关', link: '/wiki/便利功能/岛屿开关' }
       ]
     },
