@@ -69,7 +69,7 @@ function slotSearchParts(slot: RecipeSlot): string[] {
     parts.push(prettyTagLabel(slot.id))
     for (const member of tagMembers(slot.id) ?? []) parts.push(itemSearchNames(member))
   } else {
-    parts.push(itemSearchNames(slot.id))
+    for (const id of slot.alternatives ?? [slot.id]) parts.push(itemSearchNames(id))
   }
   return parts
 }
@@ -81,7 +81,7 @@ function slotSearchParts(slot: RecipeSlot): string[] {
 function buildSearchText(id: string, parsedRecipe: ParsedRecipe): string {
   const parts: string[] = [id, id.replace(/^minecraft:/, '')]
   for (const [key, slot] of Object.entries(parsedRecipe.slots)) {
-    if (key === 'cooking.fuel') continue
+    if (!slot || key === 'cooking.fuel') continue
     parts.push(...slotSearchParts(slot))
   }
   return parts.join(' ').toLowerCase()
@@ -89,9 +89,10 @@ function buildSearchText(id: string, parsedRecipe: ParsedRecipe): string {
 
 /** 产物槽位专属索引（键名优先级同卡片标题），「只搜索产物」开启时使用 */
 function buildResultText(parsedRecipe: ParsedRecipe): string {
+  const title = parsedRecipe.titleText ?? ''
   for (const key of RESULT_KEYS) {
     const slot = parsedRecipe.slots[key]
-    if (slot) return slotSearchParts(slot).join(' ').toLowerCase()
+    if (slot) return [title, ...slotSearchParts(slot)].join(' ').toLowerCase()
   }
   return ''
 }

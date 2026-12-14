@@ -56,6 +56,7 @@ export const RESULT_KEYS: SlotKey[] = [
 
 /** 目录卡片标题：titleItem（如纹饰配方以锻造模板命名）优先，其次产物槽位显示名，无产物回退类型徽章 */
 export function recipeTitle(recipe: ParsedRecipe): string {
+  if (recipe.titleText) return recipe.titleText
   if (recipe.titleItem) {
     const zh = zhItemName(recipe.titleItem)
     if (zh) return zh

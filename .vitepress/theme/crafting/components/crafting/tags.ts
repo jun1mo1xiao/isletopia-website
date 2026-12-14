@@ -1,7 +1,7 @@
 /**
  * 原版物品 tag 数据（嵌套 #tag 引用已展开为扁平成员列表）。
- * 由 scripts/generate-vanilla-tags.mjs 从 misode/mcmeta 生成入库，运行时零网络请求。
- * 数据源版本见文件名，与 vite.config.ts 的 MC_VERSION 保持一致。
+ * 数据取自对应版本的物品标签，运行时零网络请求。
+ * 数据源版本见文件名，与 mc-textures-plugin.mts 的 MC_VERSION 保持一致。
  */
 import tagsRaw from '../../data/generated/vanilla-tags-26.3.json?raw'
 import fuelsRaw from '../../data/generated/vanilla-fuels-26.3.json?raw'
@@ -10,7 +10,7 @@ import { stripNamespace } from './icons'
 const tags = JSON.parse(tagsRaw) as Record<string, string[]>
 
 // 26.3 原版燃料数据硬编码于游戏代码（无 #minecraft:fuel 物品 tag），
-// 由 scripts/generate-vanilla-fuels.mjs 组合官方 tag 与 Wiki 补充项生成合成燃料组
+// 按 FuelValues 展开物品标签并排除 non_flammable_wood。
 tags['minecraft:fuel'] = JSON.parse(fuelsRaw) as string[]
 
 // 自定义配方（custom-recipes.json）引用的非原版 tag：染色转化配方的六种可选材料

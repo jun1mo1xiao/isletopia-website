@@ -15,15 +15,19 @@ const props = defineProps<{
   labels?: Record<string, string>
 }>()
 
-// tag 成员列表与全局同步轮播索引（对应源项目 CyclingItemPreview + useTagCycleTick）
-const memberIds = computed(() => (props.item?.isTag ? (tagMembers(props.item.id) ?? []) : []))
+// 直接列出的可替换材料与物品标签共用轮播。
+const memberIds = computed(() => {
+  const item = props.item
+  if (!item) return []
+  return item.alternatives ?? (item.isTag ? tagMembers(item.id) ?? [] : [])
+})
 const cycleIndex = useTagCycleIndex(() => memberIds.value.length)
 
-// 当前实际展示的物品 id：普通物品为其本身，tag 物品为轮播到的成员（未知 tag 无成员）
+// 普通物品显示自身，多选原料显示当前轮播到的成员。
 const displayId = computed(() => {
   const item = props.item
   if (!item) return undefined
-  if (!item.isTag) return item.id
+  if (!item.isTag && !item.alternatives) return item.id
   const members = memberIds.value
   if (members.length === 0) return undefined
   return members[cycleIndex.value % members.length]
@@ -57,7 +61,7 @@ watch(
 const tipName = computed(() => {
   const item = props.item
   if (!item) return ''
-  if (item.isTag) {
+  if (item.isTag || item.alternatives) {
     const current = displayId.value
     return current
       ? (props.labels?.[current] ?? prettyLabel(current))
@@ -70,7 +74,7 @@ const tipDescription = computed(() => {
   const item = props.item
   if (!item) return ''
   // tag 轮播中展示当前成员 id；静止（未知 tag）展示 tag id
-  if (item.isTag && displayId.value && displayId.value !== item.id) return displayId.value
+  if (memberIds.value.length && displayId.value) return displayId.value
   return item.isTag ? `#${item.id}` : item.id
 })
 
@@ -93,7 +97,7 @@ const memberMore = computed(() => memberIds.value.length - memberNames.value.len
     <!-- 加载失败 / 未知 tag / 未知物品：MC 缺失材质风格的棋盘占位 -->
     <div v-else class="mc-item-unknown">{{ item.isTag ? '#' : '?' }}</div>
     <span v-if="item.count > 1" class="mc-item-count">{{ item.count }}</span>
-    <template v-if="item.isTag && memberNames.length" #extra>
+    <template v-if="memberNames.length" #extra>
       <div class="mc-item-members">
         {{ memberNames.join('、') }}{{ memberMore > 0 ? ` 等 ${memberIds.length} 种` : '' }}
       </div>

@@ -1,7 +1,7 @@
 /**
  * 官方简体语言字典（Minecraft 客户端 assets/minecraft/lang/zh_cn.json）。
- * 由 scripts/generate-vanilla-lang.mjs 从 misode/mcmeta 生成入库，运行时零网络请求。
- * 数据源版本见文件名，与 vite.config.ts 的 MC_VERSION 保持一致。
+ * 原版语言文件和服务器的物品名称随站点提供。
+ * 数据源版本见文件名，与 mc-textures-plugin.mts 的 MC_VERSION 保持一致。
  * 保留键范围：item.minecraft.* / block.minecraft.*（不含 banner 图案）/ container.*。
  */
 import langRaw from '../../data/generated/vanilla-lang-zh_cn-26.3.json?raw'
@@ -32,7 +32,7 @@ export function zhLangText(langKey: string): string | undefined {
 
 /**
  * 按语言键取显示名；long_/strong_ 药水变体回退到基础效果键。
- * 官方字典只收录基础效果键（如 effect.healing），游戏内延长/强化变体与基础效果同名。
+ * 同名变体用括号区分，供配方查询和搜索。
  */
 export function zhDisplayName(langKey: string): string | undefined {
   const text = lang[langKey]
@@ -41,5 +41,7 @@ export function zhDisplayName(langKey: string): string | undefined {
     /^(item\.minecraft\.(?:potion|splash_potion|lingering_potion|tipped_arrow)\.effect\.)(?:long_|strong_)(.+)$/,
     '$1$2',
   )
-  return baseKey === langKey ? undefined : lang[baseKey]
+  const name = lang[baseKey]
+  if (!name || baseKey === langKey) return undefined
+  return name + (langKey.includes('.effect.long_') ? '（延长）' : '（强化）')
 }

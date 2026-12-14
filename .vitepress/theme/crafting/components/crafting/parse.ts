@@ -33,7 +33,7 @@ const FIELD_RECIPE_TYPES: Record<
 > = {
   crafting_transmute: { label: '转化', fields: ['input', 'material'] },
   crafting_dye: { label: '染色', fields: ['target', 'dye'] },
-  crafting_imbue: { label: '浸染', fields: ['material', 'source'] },
+  crafting_imbue: { label: '浸染', fields: ['source', ...Array<string>(8).fill('material')] },
   crafting_special_bannerduplicate: { label: '旗帜复制', fields: ['banner', 'banner'] },
   crafting_special_bookcloning: { label: '成书复制', fields: ['source', 'material'] },
   crafting_special_firework_rocket: { label: '烟花火箭', fields: ['shell', 'fuel', 'star'] },
@@ -41,16 +41,15 @@ const FIELD_RECIPE_TYPES: Record<
   crafting_special_firework_star_fade: { label: '烟花之星渐变', fields: ['target', 'dye'] },
   crafting_special_mapextending: {
     label: '地图扩展',
-    fields: ['map', 'material'],
-    resultFallbackId: 'minecraft:map',
+    fields: ['map', ...Array<string>(8).fill('material')],
+    resultFallbackId: 'minecraft:filled_map',
   },
-  crafting_special_repairitem: { label: '物品修复', fields: [] },
   crafting_special_shielddecoration: { label: '盾牌装饰', fields: ['target', 'banner'] },
 }
 
 const SUPPORTED_HINT = Object.keys(TYPE_INFO).join(' / ')
 
-// 无序配方的填充顺序（源项目 cleanShapelessOrder）：中心 → 十字 → 四角
+// 先填中心，再填十字和四角。浸染与地图扩展依赖首格居中。
 const SHAPELESS_ORDER = [5, 4, 6, 2, 8, 1, 3, 7, 9] as const
 
 /**
@@ -76,6 +75,16 @@ export function parseRecipe(input: unknown): ParseResult {
 
   const raw = data as Record<string, unknown>
   const type = typeof raw.type === 'string' ? raw.type.replace(/^minecraft:/, '') : ''
+
+  if (type === 'crafting_special_repairitem') {
+    // 用两把同类工具演示通用修复，实际产物随原料变化。
+    const repair = parseShapeless({
+      ingredients: ['minecraft:iron_pickaxe', 'minecraft:iron_pickaxe'],
+      result: 'minecraft:iron_pickaxe',
+    }, '物品修复')
+    if (repair.ok) repair.recipe.titleText = '物品修复'
+    return repair
+  }
 
   const fieldDef = FIELD_RECIPE_TYPES[type]
   if (fieldDef) return parseFieldRecipe(raw, fieldDef)
@@ -115,7 +124,7 @@ function normalizeId(id: string): string {
 
 /**
  * 解析物品引用：字符串 / "#tag" / {"id"}（1.21+，支持 "#" 前缀 tag）/ {"item"} / {"tag"}。
- * 数组（多选一原料）取第一项展示。返回 null 表示空位，字符串表示错误信息。
+ * 数组保留所有可替换原料，用于轮播和搜索。返回 null 表示空位，字符串表示错误信息。
  */
 function parseItemRef(ref: unknown): RecipeSlot | string | null {
   if (ref === null || ref === undefined) return null
@@ -126,7 +135,17 @@ function parseItemRef(ref: unknown): RecipeSlot | string | null {
     return { id: normalizeId(trimmed), count: 1 }
   }
   if (typeof ref === 'object') {
-    if (Array.isArray(ref)) return ref.length > 0 ? parseItemRef(ref[0]) : null
+    if (Array.isArray(ref)) {
+      const alternatives: string[] = []
+      for (const value of ref) {
+        const slot = parseItemRef(value)
+        if (typeof slot === 'string') return slot
+        if (!slot) continue
+        if (slot.isTag) return '多选原料只支持物品'
+        alternatives.push(...(slot.alternatives ?? [slot.id]))
+      }
+      return alternatives.length ? { id: alternatives[0], count: 1, alternatives } : null
+    }
     const obj = ref as Record<string, unknown>
     if (typeof obj.item === 'string') return { id: normalizeId(obj.item), count: 1 }
     if (typeof obj.id === 'string') {
@@ -297,7 +316,7 @@ function parseFieldRecipe(
     const slot = parseItemRef(raw[field])
     if (typeof slot === 'string') return fail(`${field}：${slot}`)
     if (!slot) continue
-    // transmute 的 material_count 指定材料耗量（如染色潜影盒）
+    // 仅固定数量直接标在槽位上，可变用量由卡片说明。
     if (field === 'material' && typeof raw.material_count === 'number' && raw.material_count >= 1) {
       slot.count = Math.floor(raw.material_count)
     }
@@ -305,27 +324,25 @@ function parseFieldRecipe(
   }
 
   let result = parseResultSlot(raw)
-  if (typeof result === 'string') {
-    // 产物为空对象（mapextending / map_cloning）时回退：显式指定 id → material → input
-    if (def.resultFallbackId) {
-      result = { id: def.resultFallbackId, count: 1 }
-    } else {
-      const ref = parseItemRef(raw.material) ?? parseItemRef(raw.input)
-      if (ref && typeof ref !== 'string') result = ref
-    }
-    // repairitem 等全动态配方：JSON 无任何字段，展示空合成面板 + 类型徽章
-    if (typeof result === 'string' && def.fields.length === 0) {
-      return { ok: true, recipe: { kind: 'crafting', gridSize: 3, label: def.label, slots } }
-    }
+  if (typeof result === 'string' && def.resultFallbackId) {
+    result = { id: def.resultFallbackId, count: 1 }
+  }
+  // 地图复制以一张空地图为例，成品跟随原图轮播。
+  let titleText: string | undefined
+  if (def.resultFallbackId) titleText = def.label
+  const input = slots['crafting.5']
+  if (raw.add_material_count_to_result === true && input) {
+    result = { ...input, count: 2 }
+    titleText = '地图复制'
   }
   if (typeof result === 'string') return fail(result)
   slots['crafting.result'] = result
-  return { ok: true, recipe: { kind: 'crafting', gridSize: 3, label: def.label, slots } }
+  return { ok: true, recipe: { kind: 'crafting', gridSize: 3, label: def.label, titleText, slots } }
 }
 
-/** 饰纹陶罐：front/left/right/back 四个装饰槽呈菱形排布（2/4/6/8） */
+/** 饰纹陶罐的背面、左侧、右侧、正面依次放在 2、4、6、8 格。 */
 function parseDecoratedPot(raw: Record<string, unknown>, label: string): ParseResult {
-  const POSITIONS = { front: 2, left: 4, right: 6, back: 8 } as const
+  const POSITIONS = { back: 2, left: 4, right: 6, front: 8 } as const
   const slots: Partial<Record<SlotKey, RecipeSlot>> = {}
   let filled = 0
   for (const [field, pos] of Object.entries(POSITIONS)) {

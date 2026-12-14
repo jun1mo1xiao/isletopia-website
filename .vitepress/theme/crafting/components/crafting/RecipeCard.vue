@@ -40,6 +40,15 @@ const scaleValue = computed(() => {
 // 卡片标题 = 产物槽位显示名（titleKey 覆盖优先），无产物时回退类型标签
 const title = computed(() => (parsed.value.ok ? recipeTitle(parsed.value.recipe) : ''))
 
+const specialNotes: Record<string, string> = {
+  'minecraft:crafting_special_repairitem': '以铁镐为例，合并两件相同的可损耗物品。普通附魔消失，诅咒保留。',
+  'minecraft:crafting_special_mapextending': '普通地图最多扩大到 4 级，探险家地图不能扩展。',
+  'minecraft:crafting_special_bannerduplicate': '一面有 1 至 6 层图案的旗帜和一面同底色空白旗帜。原旗保留。',
+  'minecraft:crafting_special_bookcloning': '使用成书原稿或原稿的副本。原书保留。',
+  'minecraft:crafting_special_firework_rocket': '图中展示带烟花之星的做法。烟花之星可省略。',
+  'minecraft:crafting_special_firework_star': '图中展示带拖迹的做法，钻石可省略。',
+}
+
 const caption = computed(() => {
   if (!parsed.value.ok || !props.recipe || typeof props.recipe !== 'object') return ''
   const raw = props.recipe as VanillaRecipeJson
@@ -50,7 +59,11 @@ const caption = computed(() => {
       parts.push(`${raw.experience} 经验`)
     }
   }
-  if (raw.note) parts.push(raw.note)
+  const note = raw.note ?? specialNotes[raw.type ?? '']
+  if (note) parts.push(note)
+  if (raw.add_material_count_to_result === true) {
+    parts.push('同一张原图可配 1 至 8 张空地图，图中以 1 张为例。')
+  }
   return parts.join(' · ')
 })
 
