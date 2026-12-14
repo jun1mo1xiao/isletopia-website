@@ -87,6 +87,7 @@ export const SIDEBAR: DefaultTheme.Sidebar = {
       items: [
         { text: '幻形', link: '/wiki/特殊功能/幻形' },
         { text: '幻形图鉴', link: '/wiki/特殊功能/幻形图鉴' },
+        { text: '玩家女仆', link: '/wiki/特殊功能/玩家女仆' },
         { text: '幽匿侵蚀', link: '/wiki/特殊功能/幽匿侵蚀' },
         { text: '祈愿池', link: '/wiki/特殊功能/祈愿池' },
         { text: '幸运色', link: '/wiki/特殊功能/幸运色' },
