@@ -66,9 +66,14 @@ steps:
   cta: { text: 加入 QQ 群, link: /join-us }
   guide: { text: 入服教程, link: /wiki/新手必看/入服教程 }
 ---
+<script setup>
+import { withBase } from 'vitepress'
+import { SITE_INFO } from './.vitepress/theme/config'
+</script>
+
 <!-- 第一屏 -->
 <VideoBackground>
-  <img src="/logo.png" class="hero-logo" alt="梦幻之屿 logo" />
+  <img :src="withBase(SITE_INFO.logo)" class="hero-logo" alt="梦幻之屿 logo" />
   <h1 class="hero-title">梦幻之屿空岛服</h1>
   <HeroTagline
     :taglines="[
@@ -83,7 +88,7 @@ steps:
   />
   <p class="hero-actions">
     <QrTooltip>
-      <VPButton theme="brand" text="加入QQ群" href="/join-us" />
+      <VPButton theme="brand" text="加入 QQ 群" href="/join-us" />
     </QrTooltip>
     <CopyIp />
   </p>

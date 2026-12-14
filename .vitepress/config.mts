@@ -10,6 +10,8 @@ import { LINKS, NAV, SEO, SIDEBAR, SITE_INFO } from './theme/config'
 // 「动态」页聚合的文章目录（须与 NewsFeed.vue 的 glob 保持一致）
 const FEED_DIRS = ['blogs', 'events', 'changelog', 'notices']
 const hiddenArticles = new Set<string>()
+const base = process.env.VITEPRESS_BASE || '/'
+const publicUrl = (url: string) => url.startsWith('/') ? base + url.slice(1) : url
 
 // —— 文章「最后修改时间」：取自 md 文件的 git 最后提交时间，无需手工维护 frontmatter ——
 const repoRoot = path.resolve(fileURLToPath(new URL('..', import.meta.url)))
@@ -100,6 +102,7 @@ const eventsSidebar = [
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   // 站点基本信息取自 theme/config/siteInfo.ts
+  base,
   title: SITE_INFO.name,
   description: SITE_INFO.description,
   lang: SITE_INFO.lang,
@@ -118,7 +121,7 @@ export default defineConfig({
     }
   },
   head: [
-    ['link', { rel: 'icon', type: 'image/png', href: SITE_INFO.favicon }],
+    ['link', { rel: 'icon', type: 'image/png', href: publicUrl(SITE_INFO.favicon) }],
     ['meta', { name: 'keywords', content: SEO.keywords.join(', ') }],
     // 正文字体：思源黑体（Noto Sans SC），走国内 CDN（Google Fonts 镜像）加速
     ['link', { rel: 'preconnect', href: 'https://fonts.loli.net', crossorigin: '' }],
@@ -128,7 +131,7 @@ export default defineConfig({
     // 用内联脚本在首屏前加上，避免顶部闪现原版配色导航栏。
     // 注意：本版本 head 元组为 [tag, attrs, innerHTML]，脚本体是第三个元素
     ['script', {},
-      `(function(){if(location.pathname==='/'||/\\/index\\.html(\\?|#|$)/.test(location.pathname))document.documentElement.classList.add('home-over-video')})()`
+      `if (location.pathname === ${JSON.stringify(base)} || location.pathname === ${JSON.stringify(base + 'index.html')}) document.documentElement.classList.add('home-over-video')`
     ]
   ],
   // 直接从生成的页面读取标题和锚点，保证搜索结果可以定位到对应章节。
@@ -208,7 +211,7 @@ export default defineConfig({
     // navbar 右侧媒体链接：与首页 SocialLinks.vue 共用 theme/config/links.ts 的 socials
     socialLinks: LINKS.socials.map((l) => ({
       icon: socialIcon(l.icon),
-      link: l.href,
+      link: publicUrl(l.href),
       ariaLabel: l.name
     }))
   }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { VPLink } from 'vitepress/theme'
 import { BANNERS, type BannerType } from '../config'
 
 // 预设图标(可用条目自身 icon 字段覆盖)
@@ -81,7 +82,7 @@ onBeforeUnmount(() => {
           </p>
           <p class="text">
             {{ b.text }}
-            <a v-if="b.link" class="link" :href="b.link.url">{{ b.link.text ?? '查看详情' }} →</a>
+            <VPLink v-if="b.link" class="link" :href="b.link.url">{{ b.link.text ?? '查看详情' }} →</VPLink>
           </p>
         </div>
         <button v-if="b.dismissible" class="dismiss" type="button" @click="dismiss(b.id)">

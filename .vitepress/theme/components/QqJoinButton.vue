@@ -7,18 +7,5 @@ const QQ_GROUP_URL = SITE_INFO.qqGroup.joinUrl
 </script>
 
 <template>
-  <!-- 外层直接用 VitePress 默认按钮，仅通过插槽加入 QQ 图标 -->
-  <VPButton theme="brand" :href="QQ_GROUP_URL">
-    <span>点我一键加入QQ群</span>
-  </VPButton>
+  <VPButton theme="brand" :href="QQ_GROUP_URL" text="一键加入 QQ 群" />
 </template>
-
-<style scoped>
-.qq-join__icon {
-  display: inline-block;
-  width: 1.125rem;
-  height: 1.125rem;
-  margin-right: 0.375rem;
-  vertical-align: -0.25rem;
-}
-</style>

@@ -26,10 +26,10 @@ const mcmodPage = 'https://play.mcmod.cn/sv20187897.html'
 
 // 媒体平台（navbar 右侧与首页图标链接共用同一数组）
 const socials: SocialLink[] = [
-  { icon: 'qq', name: 'QQ群', href: '/join-us', external: false },
+  { icon: 'qq', name: 'QQ群', href: '/join-us.html', external: false },
   {
     icon: 'bilibili',
-    name: 'b站',
+    name: '哔哩哔哩',
     href: 'https://space.bilibili.com/3546572702878559',
     external: true
   },
@@ -47,11 +47,11 @@ const socials: SocialLink[] = [
 // 自有媒体平台条目引用 socials，URL 不重复维护；
 // 要固定某平台在页脚的展示文案，可单独写 { text, href } 条目替代。
 const related: RelatedLink[] = [
-  { text: 'Minecraft官网', href: 'https://www.minecraft.net/zh-hans' },
+  { text: 'Minecraft 官网', href: 'https://www.minecraft.net/zh-hans' },
   { text: 'Minecraft Wiki（中文）', href: 'https://zh.minecraft.wiki/' },
   { text: 'MCMOD 服务器详情页', href: mcmodPage },
-  { text: '苦力怕论坛宣传贴', href: 'https://klpbbs.com/thread-132596-1-1.html' },
-  { text: 'NameMC详情页', href: 'https://namemc.com/server/play.molean.com' },
+  { text: '苦力怕论坛宣传帖', href: 'https://klpbbs.com/thread-132596-1-1.html' },
+  { text: 'NameMC 详情页', href: 'https://zh-cn.namemc.com/server/play.molean.com' },
   ...socials.filter((l) => l.external).map((l) => ({ text: l.name, href: l.href }))
 ]
 
