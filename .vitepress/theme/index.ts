@@ -17,16 +17,7 @@ import HeroTagline from './components/HeroTagline.vue'
 import CraftingPage from './components/CraftingPage.vue'
 import StaffCarousel from './components/StaffCarousel.vue'
 import SearchBox from './search/SearchBox.vue'
-// @ts-ignore -- 该包无类型声明
-import busuanzi from 'busuanzi.pure.js'
 import './style.css'
-
-declare global {
-  interface Window {
-    // 不蒜子实例，供页脚调用 fetch() 刷新统计数字
-    busuanzi: { fetch: () => void }
-  }
-}
 
 export default {
   extends: DefaultTheme,
@@ -53,9 +44,6 @@ export default {
     // 首页导航栏夜间配色只在覆盖全屏视频区域时生效：
     // 滚动监听维护 html.home-over-video，滚出视频区后 CSS 回落到原版自适应明暗
     if (!inBrowser) return
-
-    // 全局暴露不蒜子，供页脚在挂载后 / 路由切换时调用 fetch 刷新数字
-    window.busuanzi = busuanzi
 
     // —— 切换阈值（px），唯一微调处 ——
     // 视频底边距视口顶部的距离大于该值时保持夜间配色：

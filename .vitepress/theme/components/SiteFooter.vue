@@ -1,52 +1,32 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 // 构建时内联当前 vitepress 版本号
 import { version as vitepressVersion } from 'vitepress/package.json'
-import { useRoute } from 'vitepress'
+import { useRoute, withBase } from 'vitepress'
+import { VPLink } from 'vitepress/theme'
 import { LINKS, SITE_INFO } from '../config'
 
 // —— 站点文案与数据（theme/config/）——
 const SLOGAN = SITE_INFO.slogan
-const SERVER_START = SITE_INFO.serverStartDate
-
-// —— 不蒜子访问统计（累计 / 访客数）——
-// 模块导入时会自动 fetch 一次，但那时页脚尚未挂载、拿不到元素，
-// 需在挂载后重拉；页脚随 Layout 全局挂载，SPA 切路由不重新挂载，需 watch 重拉
-const route = useRoute()
-const refreshBusuanzi = () => {
-  nextTick(() => {
-    setTimeout(() => {
-      if (typeof window !== 'undefined' && window.busuanzi) {
-        window.busuanzi.fetch()
-      }
-    }, 100)
-  })
-}
-onMounted(refreshBusuanzi)
-watch(() => route.path, refreshBusuanzi)
-
-// 已运行时长：从 SERVER_START 到今天，借位换算 年/月/日
-const uptime = computed(() => {
-  if (!SERVER_START) return 'XX 年 XX 月 XX 天'
-  const start = new Date(SERVER_START + 'T00:00:00')
-  const now = new Date()
-  let years = now.getFullYear() - start.getFullYear()
-  let months = now.getMonth() - start.getMonth()
-  let days = now.getDate() - start.getDate()
-  if (days < 0) {
-    months -= 1
-    days += new Date(now.getFullYear(), now.getMonth(), 0).getDate()
-  }
-  if (months < 0) {
-    years -= 1
-    months += 12
-  }
-  if (years < 0) return '0 年 0 月 0 天'
-  return `${years} 年 ${months} 月 ${days} 天`
+const communityStart = new Date(SITE_INFO.communityStartDate).toLocaleDateString('zh-CN', {
+  timeZone: 'Asia/Shanghai', year: 'numeric', month: 'long', day: 'numeric'
 })
+const copyrightYear = new Intl.DateTimeFormat('en', {
+  timeZone: 'Asia/Shanghai', year: 'numeric'
+}).format(new Date())
 
-// 版权年份动态取当前年，避免每年手改
-const copyrightYear = new Date().getFullYear()
+// 不蒜子在加载模块时就会发起首个统计请求，等页脚挂载后再加载。
+const route = useRoute()
+let counter: { fetch: () => void } | undefined
+onMounted(async () => {
+  try {
+    // @ts-ignore -- 该包无类型声明
+    counter = (await import('busuanzi.pure.js')).default
+  } catch {
+    // 统计不可用时保持计数隐藏。
+  }
+})
+watch(() => route.path, () => counter?.fetch(), { flush: 'post' })
 
 // 相关链接内容在 theme/config/links.ts 的 related，此处只做视图切分：均分两列，各自独立成列
 const mid = Math.ceil(LINKS.related.length / 2)
@@ -100,9 +80,9 @@ onBeforeUnmount(() => {
     <div class="site-footer__top">
       <!-- 左：LOGO + 标题 + 标语 -->
       <div class="site-footer__brand">
-        <img :src="SITE_INFO.logo" class="site-footer__logo" :alt="`${SITE_INFO.name} LOGO`" />
+        <img :src="withBase(SITE_INFO.logo)" class="site-footer__logo" :alt="`${SITE_INFO.name} LOGO`" />
         <p class="site-footer__title">{{ SITE_INFO.name }}</p>
-        <p class="site-footer__slogan">{{ SLOGAN }}</p>
+        <p v-if="SLOGAN" class="site-footer__slogan">{{ SLOGAN }}</p>
       </div>
 
       <!-- 中：相关链接（两列各自独立列表，顶部对齐） -->
@@ -124,23 +104,29 @@ onBeforeUnmount(() => {
     <!-- 底部 -->
     <div class="site-footer__bottom">
       <p class="site-footer__line">
-        本站累计访问共<span id="busuanzi_value_site_pv">...</span>次，访客共<span id="busuanzi_value_site_uv">...</span>人
-        <span class="site-footer__divider">|</span>
-        {{ SITE_INFO.name }}服务器已运行 {{ uptime }}
+        社区创立于 {{ communityStart }}，空岛世界始于 2020 年 5 月
+        <span id="busuanzi_container_site_pv" style="display: none">
+          <span class="site-footer__divider">|</span>
+          网站累计浏览 <span id="busuanzi_value_site_pv"></span> 次
+        </span>
+        <span id="busuanzi_container_site_uv" style="display: none">
+          <span class="site-footer__divider">|</span>
+          网站访客数 <span id="busuanzi_value_site_uv"></span>
+        </span>
       </p>
       <p class="site-footer__line">
-        © {{ copyrightYear }} {{ SITE_INFO.copyrightHolder }} © All Rights Reserved.
+        © {{ copyrightYear }} {{ SITE_INFO.copyrightHolder }}
         <span class="site-footer__divider">|</span>
         Not an official Minecraft website. We are not associated with Mojang or Microsoft.
       </p>
       <p class="site-footer__line">
-        <a :href="LINKS.legalPages.disclaimer">免责声明</a>
+        <VPLink :href="LINKS.legalPages.disclaimer">免责声明</VPLink>
         <span class="site-footer__divider">|</span>
-        <a :href="LINKS.legalPages.copyright">版权声明</a>
+        <VPLink :href="LINKS.legalPages.copyright">版权声明</VPLink>
         <span class="site-footer__divider">|</span>
-        <a :href="LINKS.legalPages.cookiePolicy">Cookie 政策</a>
+        <VPLink :href="LINKS.legalPages.cookiePolicy">Cookie 政策</VPLink>
         <span class="site-footer__divider">|</span>
-        <a :href="LINKS.legalPages.privacyPolicy">隐私政策</a>
+        <VPLink :href="LINKS.legalPages.privacyPolicy">隐私政策</VPLink>
       </p>
       <p class="site-footer__version">VitePress v{{ vitepressVersion }}</p>
     </div>
