@@ -142,6 +142,14 @@ export default defineConfig({
     const fp = pageData.filePath
     const frontmatter = { ...pageData.frontmatter }
 
+    // 只向首页发送已核对的好评摘录，页面和浏览器使用同一顺序。
+    if (fp === 'index.md') {
+      const reviews = readFileSync(path.join(repoRoot, 'scripts/scrape-reviews/reviews.json'), 'utf8')
+      frontmatter.featuredReviews = JSON.parse(reviews).filter(
+        (r: { featured?: boolean; rating: number }) => r.featured && r.rating === 5
+      )
+    }
+
     // 为「动态」文章注入 git 最后提交时间（frontmatter.lastUpdated），供 ArticleMeta 显示「最后修改时间」
     const isFeedArticle = !!fp && fp !== 'events/index.md' && FEED_DIRS.some((d) => fp.startsWith(`${d}/`))
     if (isFeedArticle) {

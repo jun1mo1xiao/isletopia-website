@@ -8,3 +8,4 @@ example/
 ffmpeg2pass-0.log
 ffmpeg2pass-0.log.mbtree
 .gradle/
+scripts/scrape-reviews/out/

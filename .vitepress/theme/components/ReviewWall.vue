@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-// 构建期由 Vite 直接读盘打包，重新爬取后自动生效
-// @ts-ignore -- ?raw 导入无类型声明
-import rawReviews from '../../../scripts/scrape-reviews/reviews.json?raw'
+import { useData } from 'vitepress'
 import { LINKS } from '../config'
 
 interface Review {
@@ -21,27 +19,14 @@ interface CardData {
   initial: string
 }
 
-// 仅保留 5 星好评
-const reviews: Review[] = (JSON.parse(rawReviews) as Review[]).filter(
-  (r) => r.rating === 5
-)
-
-// 运行时洗牌，每次刷新顺序不同
-function shuffle<T>(arr: T[]): T[] {
-  const a = [...arr]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
-
-const cards: CardData[] = shuffle(reviews).map((r) => ({
+const { frontmatter } = useData()
+const reviews = (frontmatter.value.featuredReviews ?? []) as Review[]
+const cards: CardData[] = reviews.map((r) => ({
   author: r.author,
   title: r.title,
   content: r.content,
   date: r.date.slice(0, 10),
-  initial: (r.author[0] || '?').toUpperCase()
+  initial: (Array.from(r.author)[0] || '?').toUpperCase()
 }))
 
 // 轮转均分 2 行
@@ -54,10 +39,10 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <section class="review-wall">
+  <section v-if="cards.length" class="review-wall">
     <div class="review-wall__inner">
-      <h2 class="review-wall__title">来自玩家的肯定</h2>
-      <!-- <p class="review-wall__subtitle">来自 MC 百科的玩家评价</p> -->
+      <h2 class="review-wall__title">玩家好评选摘</h2>
+      <p class="review-wall__subtitle">选自 MC 百科的五星评价，记录玩家在发表时的游玩体验。</p>
 
       <div class="review-wall__marquee">
         <div
@@ -115,12 +100,12 @@ const rows = computed(() => {
       </div>
 
       <p class="review-wall__source">
-        评论数据来源于：
+        阅读其他玩家的评价或分享你的体验，请前往
         <a
           :href="LINKS.mcmodPage"
           target="_blank"
           rel="noopener"
-          >MCMOD 服务器详情页</a
+          >MC 百科服务器详情页</a
         >
       </p>
     </div>
@@ -130,7 +115,7 @@ const rows = computed(() => {
 <style scoped>
 .review-wall {
   /* 跑马灯滚动时长：数值越大，滚动越慢 */
-  --review-marquee-duration: 1200s;
+  --review-marquee-duration: 96s;
   padding: 4rem 1.5rem 5rem;
   background-color: var(--vp-c-bg-soft);
 }
@@ -147,7 +132,7 @@ const rows = computed(() => {
 }
 
 .review-wall__title {
-  margin: 0 0 3rem;
+  margin: 0 0 0.75rem;
   font-size: 1.75rem;
   font-weight: 700;
   text-align: center;
@@ -235,10 +220,26 @@ const rows = computed(() => {
   }
 }
 
-/* 无障碍：偏好减少动态效果时停止动画 */
+.review-wall__row:hover .review-wall__track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .review-wall__marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .review-wall__row {
+    overflow-x: auto;
+  }
+
   .review-wall__track {
     animation: none;
+  }
+
+  .review-card[aria-hidden="true"] {
+    display: none;
   }
 }
 

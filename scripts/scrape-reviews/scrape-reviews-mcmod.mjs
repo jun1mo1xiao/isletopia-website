@@ -3,11 +3,11 @@
  * 爬取 MC百科 (play.mcmod.cn) 服务器评分/评论
  *
  * 用法:
- *   node scrape-reviews.mjs [服务器ID]
+ *   node scripts/scrape-reviews/scrape-reviews-mcmod.mjs [服务器ID]
  *   默认服务器ID: 20187897 (梦幻之屿)
  *
  * 输出:
- *   out/reviews.json  - 结构化 JSON
+ *   out/reviews.json  - 候选评价，核对后再写入脚本旁的 reviews.json 并标记 featured
  *   out/reviews.csv   - CSV 表格
  */
 
@@ -41,7 +41,7 @@ async function fetchPage(url) {
 function stripTags(html) {
   return html
     .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<\/p>/gi, '\n')
+    .replace(/<\/(?:p|li)>/gi, '\n')
     .replace(/<[^>]+>/g, '')
     .replace(/&nbsp;/g, ' ')
     .replace(/&lt;/g, '<')
@@ -82,7 +82,11 @@ function parseReview(block, page) {
 
   // 评分: 统计 star div 里的星星数量
   const starM = block.match(/<div class="star">([\s\S]*?)<\/div>/);
-  if (starM) review.rating = (starM[1].match(/fa-star/g) || []).length;
+  if (starM) {
+    const full = (starM[1].match(/\bfa-star(?=["'\s])/g) || []).length;
+    const half = (starM[1].match(/\bfa-star-half(?:-o|-alt)?(?=["'\s])/g) || []).length;
+    review.rating = full + half * 0.5;
+  }
 
   // 正文: <div class="text common-text" data-id="20210039">标题<p>内容</p>...
   const textM = block.match(
@@ -91,13 +95,10 @@ function parseReview(block, page) {
   if (textM) {
     review.scoreId = Number(textM[1]);
     review.url = `https://play.mcmod.cn/score/list/${SERVER_ID}-1.html?scoreid=${textM[1]}`;
-    const inner = textM[2];
-
-    // 标题 = 第一个 <p> 之前的文本
-    const pM = inner.match(/<p>([\s\S]*?)<\/p>/);
-    const titlePart = pM ? inner.slice(0, pM.index) : inner;
-    review.title = stripTags(titlePart);
-    review.content = pM ? stripTags(pM[1]) : '';
+    const inner = textM[2].split(/<a\b[^>]*class="[^"]*score-tools-btn/i)[0];
+    const bodyStart = inner.search(/<(?:p|ul|ol)\b/i);
+    review.title = stripTags(bodyStart < 0 ? inner : inner.slice(0, bodyStart));
+    review.content = bodyStart < 0 ? '' : stripTags(inner.slice(bodyStart));
   }
 
   // 点赞 / 点踩
