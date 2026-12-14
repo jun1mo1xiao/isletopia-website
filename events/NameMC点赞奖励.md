@@ -16,7 +16,7 @@ event:
   link: https://zh-cn.namemc.com/server/play.molean.com
   rewards:
     - item: 龙首
-      count: 1
+      count: "1"
     - item: 比特海洋之心
       count: 不可交易
   limit: 本次活动每个正版游戏账号限领一次，改名后不能重复领取。
