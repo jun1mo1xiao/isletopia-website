@@ -49,7 +49,7 @@ const socials: SocialLink[] = [
 const related: RelatedLink[] = [
   { text: 'Minecraft官网', href: 'https://www.minecraft.net/zh-hans' },
   { text: 'Minecraft Wiki（中文）', href: 'https://zh.minecraft.wiki/' },
-  { text: 'MODMC服务器列表详情页', href: mcmodPage },
+  { text: 'MCMOD 服务器详情页', href: mcmodPage },
   { text: '苦力怕论坛宣传贴', href: 'https://klpbbs.com/thread-132596-1-1.html' },
   { text: 'NameMC详情页', href: 'https://namemc.com/server/play.molean.com' },
   ...socials.filter((l) => l.external).map((l) => ({ text: l.name, href: l.href }))

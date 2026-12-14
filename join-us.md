@@ -5,12 +5,10 @@ sidebar: false
 
 # 加入我们
 
-我们的主要活动阵地是QQ群，了解最新服务器动态，请使用下方二维码或者点击按钮一键加入QQ群
+梦幻之屿玩家 QQ 群为 **824852529**。可以按群号搜索，也可以点击下方按钮或扫码加群。活动通知和玩家交流都在群里。
 
 <QqJoinButton />
 
-<img src="/images/QQ-QR.png" alt="QQ群二维码" width="240" />
+<img src="/images/QQ-QR.png" alt="梦幻之屿玩家 QQ 群二维码" width="240" />
 
-
-
-<!-- 将二维码图片放置到 public/images/QQ-QR.png -->
+第一次来？先看[入服教程](/wiki/新手必看/入服教程)。想用群内指令，请按[机器人绑定指南](/wiki/QQ群功能/QQ机器人绑定)在 QQ 和游戏内分别确认。

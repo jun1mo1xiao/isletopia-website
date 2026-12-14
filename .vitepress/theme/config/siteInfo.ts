@@ -8,7 +8,7 @@ export const SITE_INFO = {
   /** 页脚正式标语（待填，空则不显示） */
   slogan: '',
   /** 站点描述（SEO 默认描述） */
-  description: 'MC梦幻之屿官方网站',
+  description: '梦幻之屿 Minecraft Java 版公益空岛服务器。查看入服地址、建岛教程、玩法攻略、合成配方与活动。',
   lang: 'zh-CN',
   /** 导航栏 logo 与页脚 logo */
   logo: '/logo.png',

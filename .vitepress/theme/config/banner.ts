@@ -23,17 +23,4 @@ export interface BannerConfig {
   dismissible?: boolean
 }
 
-export const BANNERS: BannerConfig[] = [
-  {
-    id: 'wip-2026-10',
-    type: 'info',
-    icon: '🚧',
-    title: '网站尚未完工',
-    text: '本站仍在建设中,部分页面内容尚未完工,网站内容不是最终版本。',
-    dismissible: true,
-    // link: {
-    //   text: '查看详情',
-    //   url: '/#'
-    // }
-  }
-]
+export const BANNERS: BannerConfig[] = []
