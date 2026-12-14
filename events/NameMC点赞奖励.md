@@ -1,16 +1,14 @@
 ---
-title: NameMC点赞奖励龙首+海洋之心
+title: NameMC 点赞奖励
+description: 为 play.molean.com 点赞后，在游戏里领取 1 颗不可交易的比特海洋之心和 1 个龙首。
 date: 2026-09-13
 hide: false
 tags:
-  - 标签1
-  - 标签2
-  - 标签3
+  - NameMC
+  - 龙首
+  - 比特海洋之心
 author:
   - 梦幻之屿管理组
-
-aliases:
-description: 
 event:
   type: 宣传类
   deadline: 长期
@@ -19,30 +17,26 @@ event:
   rewards:
     - item: 龙首
       count: 1
-    - item: 海洋之心
-      count: 1
-  limit: 每个正版账号限领一次，更换ID不可重复领取
-  contact: []
+    - item: 比特海洋之心
+      count: 不可交易
+  limit: 本次活动每个正版游戏账号限领一次，改名后不能重复领取。
 category: events
 layout: doc
 ---
 
-# NameMC点赞奖励龙首+海洋之心
+# NameMC 点赞奖励
 
- 在NameMC为服务器点赞可以吸引更多海外玩家，让社区更加多元化。
+1. 登录 NameMC，确认关联的 Minecraft Java 版正版账号与自己进服使用的账号一致。
+2. 打开[梦幻之屿的 NameMC 页面](https://zh-cn.namemc.com/server/play.molean.com)，核对地址 `play.molean.com`，点击爱心点赞。
+3. 回到游戏输入 **`/likereward`**。领取记录跟随游戏账号，修改游戏名不会重置。
 
-- 在NameMC为服务器点赞需要正版账号
+## 奖励在哪里
 
-- NameMC账号需要使用非qq邮箱注册
+- **1 颗不可交易的比特海洋之心**直接记入账户，输入 `/BitHexGem gui` 查看[海洋之心](/wiki/系统功能/经济系统#比特海洋之心)。
+- **1 个龙首**寄往默认存档的[邮箱](/wiki/便利功能/邮箱)。可以回到经典空岛，输入 `/assist mailbox` 领取。
 
-- 点赞后可使用/likereward指令领取龙首+海洋之心奖励一次
+![活动奖励中的龙首](/images/76b57964f612f447fa3c095387900388.png)
 
-- 每个正版账号最多领取一次，更换ID后不能再次领取。
+## 点赞后仍然领不到
 
-- 如果你不想给服务器点赞，可以领取奖励后取消点赞。
-
-![76b57964f612f447fa3c095387900388.png](/images/76b57964f612f447fa3c095387900388.png)
-
-点赞地址：[https://zh-cn.namemc.com/server/play.molean.com](https://txc.qq.com/products/414594/link-jump?jump=https%3A%2F%2Fzh-cn.namemc.com%2Fserver%2Fplay.molean.com)
-
-![9cb923155874073f401d1adb40e8d308.png](/images/9cb923155874073f401d1adb40e8d308.png)
+提示没有点赞时，先核对账号和服务器地址，等 30 秒再试。提示读取点赞列表失败时，请稍后重试。提示已经领取时，可以先检查默认存档的邮箱和海洋之心记录。
