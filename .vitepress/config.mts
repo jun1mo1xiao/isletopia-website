@@ -49,7 +49,7 @@ function getFeedLastUpdatedMap(): Map<string, number> {
 }
 
 // —— 「活动」栏：扫描 events/ 目录自动生成，无需手工登记 ——
-// 导航「活动」入口指向 /events/，该页重定向到最新一篇；左侧边栏列出全部活动。
+// /events/ 按参与方式介绍活动，侧边栏列出所有公开活动。
 // 过滤规则与动态页一致：hide: true 不展示；按 date frontmatter 倒序（ISO 日期可直接按字典序比）。
 interface EventItem {
   title: string
@@ -76,7 +76,7 @@ function getEventsList(): EventItem[] {
       date: get('date') || ''
     })
   }
-  list.sort((a, b) => (a.date < b.date ? 1 : -1))
+  list.sort((a, b) => b.date.localeCompare(a.date) || a.url.localeCompare(b.url, 'zh-CN'))
   eventsListCache = list
   return list
 }
@@ -91,9 +91,6 @@ const eventsSidebar = [
   }
 ]
 
-// 最新一篇活动：/events/ 导航入口页重定向的目标
-const latestEvent = getEventsList()[0]
-
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   // 站点基本信息取自 theme/config/siteInfo.ts
@@ -103,7 +100,7 @@ export default defineConfig({
   sitemap: { hostname: SEO.hostname },
   // 仓库说明和维护约定，不作为站点页面构建/收录；
   // staff/ 是管理组成员数据（frontmatter，仅供 StaffCarousel.vue 读取），同样不生成页面
-  srcExclude: ['README.md', 'AGENTS.md', 'staff/*.md'],
+  srcExclude: ['README.md', 'AGENTS.md', 'staff/*.md', 'notices/这是一条公告模板.md'],
   // 合成表页面（/crafting）的物品贴图虚拟模块，贴图由插件直接写入构建产物，见 mc-textures-plugin.mts
   vite: {
     plugins: [mcTextures()],
@@ -125,10 +122,7 @@ export default defineConfig({
       `(function(){if(location.pathname==='/'||/\\/index\\.html(\\?|#|$)/.test(location.pathname))document.documentElement.classList.add('home-over-video')})()`
     ]
   ],
-  // 全站搜索的构建期索引：在 vitepress build 的 buildEnd 里直接生成，
-  // 保证任何构建环境（CF Pages、本地）的产物都带 <outDir>/search/，
-  // 不再依赖 package.json 构建命令里串联的独立脚本步骤（CF 上缺失会导致
-  // 线上 /search/meta.json 404、搜索报「索引加载失败」）。逻辑见 search/generate-index.ts
+  // 直接从生成的页面读取标题和锚点，保证搜索结果可以定位到对应章节。
   buildEnd({ outDir }) {
     generateSearchIndex(outDir)
   },
@@ -137,7 +131,7 @@ export default defineConfig({
     const frontmatter = { ...pageData.frontmatter }
 
     // 为「动态」文章注入 git 最后提交时间（frontmatter.lastUpdated），供 ArticleMeta 显示「最后修改时间」
-    const isFeedArticle = !!fp && FEED_DIRS.some((d) => fp.startsWith(`${d}/`))
+    const isFeedArticle = !!fp && fp !== 'events/index.md' && FEED_DIRS.some((d) => fp.startsWith(`${d}/`))
     if (isFeedArticle) {
       const ts = getFeedLastUpdatedMap().get(fp)
       if (ts) {
@@ -170,14 +164,8 @@ export default defineConfig({
       ['meta', { name: 'twitter:card', content: SEO.twitterCard }]
     )
 
-    // 「活动」导航入口直达最新一篇：/events/ 入口页注入重定向
-    // （meta refresh 无 JS 兜底 + 脚本即时跳转；URL 带 .html 直达静态产物）
-    if (pageData.relativePath === 'events/index.md' && latestEvent) {
-      const target = `${latestEvent.url}.html`
-      frontmatter.head.push(
-        ['meta', { 'http-equiv': 'refresh', content: `0; url=${target}` }],
-        ['script', {}, `location.replace(${JSON.stringify(target)})`]
-      )
+    if (isFeedArticle && frontmatter.hide === true) {
+      frontmatter.head.push(['meta', { name: 'robots', content: 'noindex' }])
     }
 
     return { frontmatter }

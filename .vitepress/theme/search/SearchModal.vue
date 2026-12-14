@@ -5,11 +5,11 @@
 // 页面生效；页面里的可见入口是 SearchBox 组件。dev 模式下索引产物不存在，
 // 弹窗内给出构建提示。
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useData, useRouter } from 'vitepress'
+import { useData, useRouter, withBase } from 'vitepress'
 import {
   SEARCH_ERROR,
-  SEARCH_HINT,
-  SEARCH_HINT_SUB,
+  SEARCH_TIP,
+  SEARCH_TIP_SUB,
   SEARCH_INPUT_PLACEHOLDER,
   SEARCH_LOADING,
   SEARCH_NO_RESULT,
@@ -36,7 +36,7 @@ const listEl = ref<HTMLElement | null>(null)
 
 const isDev = import.meta.env.DEV
 
-// 当前页是否在搜索覆盖范围内（config/search.mjs 的 SEARCH_SOURCES）：
+// 当前页是否在搜索覆盖范围内（config/search.ts 的 SEARCH_SOURCES）：
 // 范围内的页面响应快捷键、预取索引；范围外（博客、更新日志等）完全不感知
 const routeInScope = computed(() => pathInScope(page.value.relativePath))
 const shortcut = parseShortcut()
@@ -99,6 +99,7 @@ watch(active, async () => {
 })
 
 function onKeydown(e: KeyboardEvent) {
+  if (e.isComposing) return
   if (e.key === 'Escape') {
     toggleSearch(false)
   } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -112,9 +113,13 @@ function onKeydown(e: KeyboardEvent) {
   }
 }
 
+function resultLink(r: SearchResult) {
+  return withBase(r.anchor ? `${r.url}#${r.anchor}` : r.url)
+}
+
 function go(r: SearchResult) {
   toggleSearch(false)
-  router.go(r.anchor ? `${r.url}#${r.anchor}` : r.url)
+  router.go(resultLink(r))
 }
 
 function onGlobalKey(e: KeyboardEvent) {
@@ -212,10 +217,10 @@ onBeforeUnmount(() => {
               <a
                 v-for="(r, i) in results"
                 :key="r.url"
-                :href="r.url"
+                :href="resultLink(r)"
                 class="result"
                 :class="{ active: i === active }"
-                @click.prevent="go(r)"
+                @click.exact.prevent="go(r)"
                 @mousemove="active = i"
               >
                 <div class="result-head">

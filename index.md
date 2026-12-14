@@ -43,10 +43,10 @@ steps:
   clients:
     - text: Java 版官方启动器
       href: https://www.minecraft.net/zh-hans/download
-    - text: HMCL启动器
+    - text: HMCL 启动器
       href: https://hmcl.huangyuhui.net/download
-    - text: PCL2启动器
-      href: https://www.pcl2start.cn/
+    - text: PCL 启动器
+      href: https://meloong.com/pcl
     - text: Modrinth App
       href: https://modrinth.com/app
     - text: Axolotl 启动器

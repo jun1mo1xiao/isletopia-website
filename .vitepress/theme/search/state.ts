@@ -1,5 +1,4 @@
-// 搜索弹窗的全局开关状态：桌面导航栏与移动端汉堡菜单各有一个触发按钮
-// （SearchButton），但弹窗本体（SearchModal）只挂载一份，通过这个共享 store 开合。
+// 目录和页面中的搜索按钮共用同一个弹窗。
 import { reactive } from 'vue'
 
 export const searchState = reactive({ open: false })

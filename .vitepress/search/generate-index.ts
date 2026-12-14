@@ -8,7 +8,7 @@
 //
 // 运行环境（两条路径都可用）：
 //   - vitepress build 的 buildEnd 钩子（config.mts）：随任何构建环境自动执行，
-//     保证 CF Pages 等外部构建的产物也带 search/；
+//     正式站和预览站都带 search/；
 //   - node scripts/build-search-index.ts 手动执行：由 Node 直接运行本文件
 //     （类型剥离，仅支持可擦除语法），要求 Node ≥ 22.18 / 23.6+（推荐 24 LTS，见仓库根 .node-version）。
 // 注意：Node 的类型剥离不做 import 扩展名推断，相对导入必须显式写 .ts。
@@ -140,6 +140,7 @@ export function generateSearchIndex(distDir: string): void {
   const docs: Array<{ url: string; title: string; secs: Section[]; tf: Map<string, number> }> = []
   for (const { file, url } of pages) {
     const root = parse(readFileSync(file, 'utf8'))
+    if (root.querySelector('meta[name="robots"]')?.getAttribute('content')?.includes('noindex')) continue
     const doc = root.querySelector('.vp-doc')
     if (!doc) {
       console.warn(`[search-index] 跳过无 .vp-doc 的页面：${url}`)

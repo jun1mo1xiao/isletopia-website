@@ -1,4 +1,4 @@
-// 快捷键与路径范围的纯逻辑层：把 config/search.mjs 的字符串配置解析成
+// 快捷键与路径范围的纯逻辑层：把 config/search.ts 的字符串配置解析成
 // KeyboardEvent 匹配器和界面展示用按键列表。刻意不依赖 vitepress 与浏览器
 // 专属 API（判 Mac 时对 navigator 做了守卫），可在 Node 里直接单测。
 
