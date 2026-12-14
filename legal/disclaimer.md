@@ -1,11 +1,12 @@
 ---
 title: 免责声明
+description: 了解官网内容的适用范围、游玩注意事项、第三方服务和反馈方式。
 sidebar: false
 ---
 
 # 免责声明
 
-> 最后更新：2026年10月2日
+> 更新日期为 2026 年 12 月 15 日。
 
 本声明适用于"梦幻之屿"Minecraft 服务器官方宣传网站（以下统称"本站"）。访问或使用本站，即表示您已阅读、理解并接受本声明的全部内容。
 
@@ -19,20 +20,20 @@ sidebar: false
 ## 二、游玩与技术操作风险
 
 - 玩家按照本站说明的客户端、版本与模组要求加入服务器前，建议确认自身设备与软件环境符合要求，并提前备份个人游戏数据。
-- 本站相关的指南、配置与教程基于服务器实际运行环境记录，可能与您的本地环境存在差异，参照操作前请自行评估风险。由此产生的任何后果（包括但不限于数据丢失、设备故障、财产损失）由操作者自行承担。
+- 本站指南和教程依据服务器玩法、配置及社区资料整理，可能与您游玩时的版本、岛屿设置或活动安排存在差异，参照操作前请自行评估风险。由此产生的任何后果（包括但不限于数据丢失、设备故障、财产损失）由操作者自行承担。
 - 服务器可能基于运营需要进行版本更新、规则调整、维护或停服，相关信息以本站及社区公告为准。
 
 ## 三、生成式人工智能（AI）相关说明
 
-- 本站内容（包括但不限于文案、图片与翻译）可能在创作过程中借助生成式人工智能（Generative AI / AIGC）工具辅助完成。凡此类内容，均已由团队进行人工审核、修改与校对后方予发布。
+- 本站内容（包括但不限于文案、图片与翻译）可能在创作过程中借助生成式人工智能（Generative AI / AIGC）工具辅助完成。团队要求在正式发布前由人工审核、修改和校对这类内容。如发现内容与游戏不符，欢迎通过[反馈入口](https://txc.qq.com/products/414594)提交页面地址和问题说明，供管理组核对。
 - 生成式人工智能可能产生不准确、不完整、过时甚至虚构的信息（俗称"AI 幻觉"）。AI 辅助生成或润色的内容仅供参考，不构成任何形式的承诺或保证；您应自行甄别并验证后再行采用。
 - AI 生成的图片等媒体内容将尽可能予以标注；鉴于行业标识惯例与技术发展现状，个别未标注的内容不排除含有 AI 参与创作的可能。
 - 如相关法律法规对 AI 生成内容的标识或使用提出强制性要求，我们将在合理范围内遵照执行，并适时更新本声明相应内容。
 
 ## 四、版权
 
-- 除另有说明外，本站原创内容（文案、图片、网站主题与设计等）的著作权归梦幻之屿服务器团队所有。转载或引用请注明作者与来源链接，且不得用于商业用途。如无特别说明，本站原创文案与图片采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh) 协议授权（协议全文见 [https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh)），详见[《版权声明》](/legal/copyright)。
-- 转载自第三方的内容，版权归原作者各自所有，来源已在文中注明；如标注有误或使用不当，请通过本声明第十条所述方式联系，经核实后予以删除或更正。
+- 除另有说明外，本站原创内容（文案、图片、网站主题与设计等）的著作权归梦幻之屿服务器团队所有。转载或引用请注明作者与来源链接，且不得用于商业用途。如无特别说明，本站原创文案与图片采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-hans) 协议授权，详见[《版权声明》](/legal/copyright)。
+- 第三方内容的版权归各自权利人所有。如标注有误或使用不当，请通过本声明第十条所述方式联系，经核实后予以删除或更正。
 
 ## 五、用户使用限制
 
@@ -42,8 +43,8 @@ sidebar: false
 
 ## 六、第三方链接与站外资源
 
-- 本站提供的外部链接（包括 Minecraft 官网、HMCL / PCL / Modrinth / Axolotl 等客户端下载、QQ 群、b站 / 抖音 / 小红书、服务器列表站点、论坛帖文等）仅为便利用途。本站不控制被链接网站的内容，不对其内容、可用性或安全性作任何担保，亦不承担任何责任。
-- 本站不存储任何网络媒体资源（包括但不限于音频、视频、软件与下载内容）。Minecraft 游戏本体及其客户端请自行通过官方或正规渠道获取，本站仅提供链接指引，不进行任何形式的分发。
+- 本站提供的外部链接（包括 Minecraft 官网、HMCL / PCL / Modrinth / Axolotl 等客户端下载、QQ 群、哔哩哔哩 / 抖音 / 小红书、服务器列表站点、论坛帖文等）仅为便利用途。本站不控制被链接网站的内容，不对其内容、可用性或安全性作任何担保，亦不承担任何责任。
+- 本站提供站内图片、[合影视频](/resources/replays)和配方查询所需的展示资源。Minecraft 游戏本体及启动器请通过官方或正规渠道获取。岛屿存档由[单独的下载服务](/resources/saves)提供。
 
 ## 七、个人信息与 Cookie
 
@@ -54,29 +55,18 @@ sidebar: false
 
 ## 八、第三方服务条款与政策
 
-本站由 GitHub Pages 托管，并由 Cloudflare 提供全球内容分发与安全防护。
+正式站点由腾讯云 EdgeOne 托管，另有 GitHub Pages 项目站点。您访问的站点和加载的资源决定了浏览器会联系哪些服务。有关托管、字体、访问统计和数据处理的说明请参阅[隐私政策](/legal/privacy-policy#三、第三方服务与处理地点)。
 
-您访问本站的过程中，相关第三方服务可能按照其官方发布的服务条款与政策处理相关数据，主要法律文件如下（均为官方公布版本）：
+- 腾讯云提供[服务条款](https://www.tencentcloud.com/document/product/301/9248)和 [EdgeOne 隐私政策](https://edgeone.ai/document/46315)。
+- GitHub 提供[服务条款](https://docs.github.com/zh/site-policy/github-terms/github-terms-of-service)、[一般隐私声明](https://docs.github.com/zh/site-policy/privacy-policies/github-general-privacy-statement)和[可接受使用政策](https://docs.github.com/zh/site-policy/acceptable-use-policies/github-acceptable-use-policies)。
 
-**GitHub Pages（网站托管，GitHub, Inc.）**
-
-- GitHub 服务条款（含 GitHub Pages 相关条款）：<https://docs.github.com/zh/site-policy/github-terms/github-terms-of-service>
-- GitHub 隐私声明：<https://docs.github.com/zh/site-policy/privacy-policies/github-privacy-statement>
-- GitHub 可接受使用政策：<https://docs.github.com/zh/site-policy/acceptable-use-policies/github-acceptable-use-policies>
-- 关于 GitHub Pages（含访客数据收集说明）：<https://docs.github.com/zh/pages/getting-started-with-github-pages/about-github-pages>
-
-**Cloudflare（内容分发与安全防护，Cloudflare, Inc.）**
-
-- Cloudflare 网站服务条款：<https://www.cloudflare.com/website-terms/>
-- Cloudflare 隐私政策：<https://www.cloudflare.com/zh-cn/privacypolicy/>
-
-上述文件以各服务提供方官方公布的最新版本为准；如链接或内容发生变更，以官方发布为准，恕不另行通知。
+具体条款以相应服务提供方公布的内容为准。
 
 ## 九、适用范围与访问地区
 
-- 本站面向全球所有国家和地区开放，任何国家和地区的用户均可访问和使用本站；本声明与本站使用规则适用于全球全部国家和地区的访问者。
+- 本声明与本站使用规则适用于所有访问者。站点和外部服务的可用性可能因所在地区和网络环境而异。
 - 鉴于不同国家和地区的法律法规存在差异，本站不保证全部内容在所有司法管辖区均符合当地法律要求。您访问和使用本站时，应自行了解并遵守所在国家或地区的法律法规；如所在地法律禁止或限制访问本站或其部分内容，您应自行停止相应访问。
-- 本站的托管与内容分发由位于境外的服务提供方（GitHub、Cloudflare）面向全球节点提供，您的访问请求与相关数据可能经由您所在国家或地区以外的服务器接收与处理，具体方式以第八条所列各服务隐私政策为准。
+- 您的访问请求与相关数据可能经由您所在国家或地区以外的服务器接收与处理，具体方式以第八条所列各服务隐私政策为准。
 - 本声明未涉及的问题，适用并参见相关国家或地区法律法规的规定；本声明与适用的法律法规相冲突时，以法律法规为准。
 - 本声明以中文撰写并解释；如出现其他语言版本且存在歧义，以中文版本为准。
 
@@ -88,7 +78,7 @@ sidebar: false
   3. 被指侵权内容的具体位置（URL）及构成侵权的初步证据
   4. 对通知真实性负责的声明
 - 团队将在收到通知后及时（通常不超过 5 个工作日）核实，并采取删除、屏蔽等必要措施；不符合上述要求的通知，不视为团队已知晓侵权事实。
-- 一般性反馈与建议可通过官网"加入我们"页面加入 QQ 群提出。
+- 一般性反馈与建议可以提交到[兔小巢](https://txc.qq.com/products/414594)，或[加入 QQ 群](/join-us)联系管理组。
 
 ## 十一、其他
 

@@ -1,46 +1,38 @@
 ---
 title: 隐私政策
+description: 了解官网的托管、访问统计、字体、站内搜索和浏览器偏好设置，以及访问外部服务时的注意事项。
 sidebar: false
 ---
 
 # 隐私政策
 
-> 最后更新：2026年10月2日
+> 更新日期为 2026 年 12 月 15 日。
 
-本政策说明"梦幻之屿"官方宣传网站（以下统称"本站"）如何处理访客的数据。本站为非经营性宣传站点，本政策的核心事实是：**本站不主动收集您的个人身份信息**；本站使用的少数第三方服务可能按其自身政策处理您的部分数据。
+本政策适用于梦幻之屿的服务器介绍、Wiki、配方查询、社区动态等官网页面。官网不要求注册或登录。进入游戏、加入 QQ 群、下载岛屿存档或前往其他平台时，您会使用相应的独立服务。
 
-## 一、我们收集什么
+## 一、访问官网时会发生什么
 
-- **本站自身**：不提供注册、登录、表单或任何主动收集个人身份信息的途径，不收集姓名、邮箱、位置等个人身份信息。
-- **访问日志**：为安全与故障排查需要，托管服务商（GitHub Pages、Cloudflare）会以日志形式记录必要的访问信息（如 IP 地址、访问时间、用户代理、所请求的页面），仅用于保障服务运行与安全。
-- **访问统计（不蒜子 busuanzi）**：本站页脚展示的累计访问次数与访客数由第三方开源统计服务不蒜子提供，其可能按其自身机制处理您的 IP 地址等信息用于聚合统计，不收集可识别个人身份的信息。
+- **网页与资源。** 浏览器会请求页面、图片、视频、脚本和字体等文件。提供这些文件的服务可能处理 IP 地址、访问时间、请求路径和浏览器信息，用于传输文件、保障服务运行和排查问题。
+- **站内搜索。** 浏览器从本站下载搜索索引和部分页面摘要，在本机匹配关键词。官网不会把您输入的关键词作为查询请求发给外部搜索服务。
+- **配方和阅读偏好。** 收藏配方会写入本站 Cookie。外观、动态列表的布局和筛选，以及已关闭的公告会使用浏览器本地存储。具体保存方式见[Cookie 政策](/legal/cookie-policy)。
+- **访问统计。** 页脚通过 `busuanzi.ibruce.info` 请求不蒜子的累计浏览次数和访客数。统计服务会收到浏览器发出的网络请求，可能处理 IP 地址、来源页面等信息。页脚显示的是网站访问量，与游戏在线人数无关。
 
-## 二、Cookie
+## 二、公开内容与主动联系
 
-本站对 Cookie 及类似技术的使用详见[《Cookie 政策》](/legal/cookie-policy)。
+官网会展示部分社区投稿、游戏名、合影和公开评价。您主动联系管理组时，我们会收到您提供的联系方式、说明和附件。请只提供处理问题所需的资料。请勿公开登录凭证、下载授权码或私人存档链接。
 
-## 三、第三方服务与数据出境
+## 三、第三方服务与处理地点
 
-本站由 GitHub Pages（GitHub, Inc.）托管，并由 Cloudflare（Cloudflare, Inc.）提供全球内容分发与安全防护。您的访问请求与相关数据可能经由位于您所在国家或地区以外的服务器接收与处理。相关第三方服务的主要法律文件（均为官方公布版本）：
+- [梦幻之屿官网](https://menghuanzhiyu.com/)使用腾讯云 EdgeOne 托管和分发页面。可查看[EdgeOne 隐私政策](https://edgeone.ai/document/46315)与[访问日志字段说明](https://cloud.tencent.com/document/product/1552/105791)。
+- 访问 `tobbylowrie.github.io` 上的项目站点时，页面由 GitHub Pages 提供。GitHub 会出于安全目的记录访问者的 IP 地址，详见 [GitHub Pages 说明](https://docs.github.com/zh/pages/getting-started-with-github-pages/what-is-github-pages)和 [GitHub 一般隐私声明](https://docs.github.com/zh/site-policy/privacy-policies/github-general-privacy-statement)。
+- 正文字体的样式表和字体文件会从 `fonts.loli.net` 和 `gstatic.loli.net` 加载。页脚的访问统计由不蒜子提供。
+- 打开兔小巢、QQ、哔哩哔哩、MC 百科等外部链接后，请查看相应平台的隐私说明。
 
-**GitHub（GitHub, Inc.）**
-
-- GitHub 服务条款（含 GitHub Pages 相关条款）：<https://docs.github.com/zh/site-policy/github-terms/github-terms-of-service>
-- GitHub 隐私声明：<https://docs.github.com/zh/site-policy/privacy-policies/github-privacy-statement>
-- 关于 GitHub Pages（含访客数据收集说明）：<https://docs.github.com/zh/pages/getting-started-with-github-pages/about-github-pages>
-
-**Cloudflare（内容分发与安全防护，Cloudflare, Inc.）**
-
-- Cloudflare 网站服务条款：<https://www.cloudflare.com/website-terms/>
-- Cloudflare 隐私政策：<https://www.cloudflare.com/zh-cn/privacypolicy/>
-
-**不蒜子（busuanzi，访问统计）**
-
-- 开源聚合统计服务（统计接口域名为 busuanzi.ibruce.info），本站仅使用其页脚计数功能，详见上文"一、我们收集什么"中的说明。
+您的请求可能由所在国家或地区以外的服务器接收和处理。各服务实际处理的信息和处理地点取决于所访问的地址、网络路径及其服务设置。
 
 ## 四、信息安全
 
-本站依赖 GitHub 与 Cloudflare 提供的传输加密（HTTPS）与安全机制保护您的访问安全。任何互联网传输方式均无法保证百分之百安全，请您自行注意保护个人信息。
+请通过 HTTPS 访问官网。任何网络传输都无法保证绝对安全。收到授权提示时，请确认操作由您本人发起。
 
 ## 五、未成年人
 
@@ -48,11 +40,11 @@ sidebar: false
 
 ## 六、政策更新
 
-本政策可能随本站使用的服务变化而更新，更新后的政策自发布之日起生效，请以页面"最后更新"日期为准。
+本政策可能随本站使用的服务变化而更新，更新后的政策自发布之日起生效。请查看页首的更新日期。
 
 ## 七、联系我们
 
-如您对本政策或本站的数据处理方式有任何疑问，请通过邮箱 support@play.molean.com 联系服务器团队。
+如有隐私问题，或需要更正、移除涉及您的内容，请通过邮箱 support@play.molean.com 联系服务器团队。也可通过[玩家群](/join-us)私下联系管理组。
 
 ## 相关文档
 
