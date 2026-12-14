@@ -4,6 +4,9 @@
  */
 export interface VanillaRecipeJson {
   type?: string
+  /** 服务器配方适用的岛屿或玩法 */
+  scope?: string
+  note?: string
   /** crafting_shaped 的图案行，每行 ≤3 字符，空格表示空位 */
   pattern?: unknown[]
   /** pattern 字符 → 物品引用 的映射 */

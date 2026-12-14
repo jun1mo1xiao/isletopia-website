@@ -7,6 +7,7 @@
 import langRaw from '../../data/generated/vanilla-lang-zh_cn-26.3.json?raw'
 
 const lang = JSON.parse(langRaw) as Record<string, string>
+lang['item.isletopia.allay_shell'] = '悦灵蛋壳'
 
 /** 去掉命名空间："minecraft:diamond" -> "diamond"（本地实现，避免与 icons.ts 循环依赖） */
 function strip(id: string): string {

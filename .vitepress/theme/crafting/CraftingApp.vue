@@ -24,8 +24,8 @@ interface CatalogEntry {
   id: string
   raw: VanillaRecipeJson
   kind: RecipeKind | null
-  /** 自定义配方（独立于原版分类展示） */
-  custom?: boolean
+  /** 自定义配方的适用范围 */
+  scope?: string
   title: string
   searchText: string
   /** 产物槽位专属索引（中英文名、物品 id），「只搜索产物」开启时替代 searchText */
@@ -97,18 +97,20 @@ function buildResultText(parsedRecipe: ParsedRecipe): string {
 }
 
 function toEntry(id: string, recipe: VanillaRecipeJson, custom = false): CatalogEntry {
+  const scope = custom ? (recipe.scope ?? '常规空岛') : undefined
   const parsed = parseRecipe(recipe)
   if (!parsed.ok)
-    return { id, raw: recipe, kind: null, custom, title: '', searchText: id.toLowerCase(), resultText: '' }
+    return { id, raw: recipe, kind: null, scope, title: '', searchText: id.toLowerCase(), resultText: '' }
   const { recipe: parsedRecipe } = parsed
   const title = recipeTitle(parsedRecipe)
   return {
     id,
     raw: recipe,
     kind: parsedRecipe.kind,
-    custom,
+    scope,
     title,
-    searchText: buildSearchText(id, parsedRecipe),
+    searchText: [title, parsedRecipe.label, scope, recipe.note, buildSearchText(id, parsedRecipe)]
+      .filter(Boolean).join(' ').toLowerCase(),
     resultText: buildResultText(parsedRecipe),
   }
 }
@@ -118,8 +120,8 @@ const catalog: CatalogEntry[] = [
   ...CUSTOM_RECIPES.map(({ id, recipe }) => toEntry(id, recipe, true)),
   ...VANILLA_RECIPES.map(({ id, recipe }) => toEntry(id, recipe)),
 ].sort((a, b) => {
-  const orderA = a.custom ? -1 : a.kind === null ? Number.MAX_SAFE_INTEGER : KIND_ORDER[a.kind]
-  const orderB = b.custom ? -1 : b.kind === null ? Number.MAX_SAFE_INTEGER : KIND_ORDER[b.kind]
+  const orderA = a.scope ? -1 : a.kind === null ? Number.MAX_SAFE_INTEGER : KIND_ORDER[a.kind]
+  const orderB = b.scope ? -1 : b.kind === null ? Number.MAX_SAFE_INTEGER : KIND_ORDER[b.kind]
   return orderA - orderB || a.id.localeCompare(b.id)
 })
 
@@ -211,8 +213,8 @@ function clearFavorites() {
 const kindCounts = computed(() => {
   const counts: Record<string, number> = { all: catalog.length, favorites: 0 }
   for (const entry of catalog) {
-    if (entry.custom) counts.custom = (counts.custom ?? 0) + 1
-    else if (entry.kind) counts[entry.kind] = (counts[entry.kind] ?? 0) + 1
+    if (entry.scope) counts.custom = (counts.custom ?? 0) + 1
+    if (entry.kind) counts[entry.kind] = (counts[entry.kind] ?? 0) + 1
     if (favoriteSet.value.has(entry.id)) counts.favorites = (counts.favorites ?? 0) + 1
   }
   return counts
@@ -221,17 +223,17 @@ const kindCounts = computed(() => {
 const filtered = computed(() => {
   const q = query.value.trim().toLowerCase()
   return sorted.value.filter((entry) => {
-    // 搜索条件对全部分组生效（此前 custom/favorites 分支直接返回，导致分组内搜索无效）
+    // 各分组在同一份索引中查询。
     const text = resultOnly.value ? entry.resultText : entry.searchText
     if (q && !text.includes(q)) return false
-    if (kindFilter.value === 'custom') return !!entry.custom
+    if (kindFilter.value === 'custom') return !!entry.scope
     if (kindFilter.value === 'favorites') return favoriteSet.value.has(entry.id)
     if (kindFilter.value !== 'all' && entry.kind !== kindFilter.value) return false
     return true
   })
 })
 
-/** 增量渲染：2042 张卡片一次性挂载会明显卡顿，滚动到页尾按批追加 */
+/** 滚动到页尾按批追加卡片。 */
 const PAGE_SIZE = 60
 const visibleCount = ref(PAGE_SIZE)
 watch([query, kindFilter, sortMode, resultOnly], () => {
@@ -262,13 +264,18 @@ onBeforeUnmount(() => {
   <main class="crafting-page">
     <h1 class="page-title">服务器合成表</h1>
     <section class="gallery">
+      <p class="catalog-guide">
+        先看卡片上的适用范围。<a href="/wiki/资源获取/空岛合成配方">常规空岛</a>和<a href="/wiki/资源获取/李芒果机制">李芒果机制</a>的配方各有适用岛屿。
+        四季的厨房、家具和无尽工坊请查<a href="/wiki/空岛类型/四季空岛">四季空岛指南</a>。想查原版配方，选「全部」或对应工位。
+      </p>
       <div class="catalog-toolbar">
         <div class="catalog-search-wrap">
           <input
             v-model="query"
             class="catalog-search"
             type="search"
-            placeholder="🔍搜索配方，支持中英文双语搜索，物品ID标签搜索"
+            aria-label="搜索配方"
+            placeholder="搜名称、物品 ID、标签或适用范围"
           />
           <label class="catalog-toggle" title="开启后仅匹配配方产物（中英文名、物品 id），不再匹配原料与配方 id">
             <input v-model="resultOnly" type="checkbox" />
@@ -314,13 +321,14 @@ onBeforeUnmount(() => {
           :key="entry.id"
           :recipe="entry.raw"
           :favorite="favoriteSet.has(entry.id)"
-          :badge="entry.custom ? '服务器自定义' : undefined"
+          :badge="entry.scope"
           @toggle-favorite="toggleFavorite(entry.id)"
         />
       </div>
-      <p v-if="kindFilter === 'favorites' && filtered.length === 0" class="catalog-meta">
+      <p v-if="kindFilter === 'favorites' && favoriteSet.size === 0" class="catalog-meta">
         还没有收藏配方，点击卡片右上角的旗帜按钮即可收藏
       </p>
+      <p v-else-if="filtered.length === 0" class="catalog-meta">没有匹配的配方，试试切换到「全部」或取消「只搜索产物」。</p>
       <div ref="sentinel" class="catalog-sentinel" aria-hidden="true"></div>
       <p v-if="visible.length < filtered.length" class="catalog-meta">继续滚动加载更多…</p>
     </section>
@@ -434,6 +442,18 @@ onBeforeUnmount(() => {
   gap: 10px;
 }
 
+.catalog-guide {
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.catalog-guide a {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .catalog-toolbar {
   display: flex;
   flex-direction: column;
@@ -528,7 +548,7 @@ onBeforeUnmount(() => {
 
 .catalog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 16px;
 }
 </style>

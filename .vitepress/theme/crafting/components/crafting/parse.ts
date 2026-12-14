@@ -146,12 +146,14 @@ function parseItemRef(ref: unknown): RecipeSlot | string | null {
 function parseResultSlot(raw: Record<string, unknown>, fallbackCount?: unknown): RecipeSlot | string {
   const r = raw.result
   let id: string
+  let nameKey: string | undefined
   let countSource: unknown = fallbackCount
   if (typeof r === 'string') {
     id = r.trim()
   } else if (typeof r === 'object' && r !== null && !Array.isArray(r)) {
     const obj = r as Record<string, unknown>
     id = typeof obj.id === 'string' ? obj.id : typeof obj.item === 'string' ? obj.item : ''
+    nameKey = typeof obj.nameKey === 'string' ? obj.nameKey : undefined
     countSource = obj.count ?? fallbackCount
   } else {
     return '缺少 result 对象'
@@ -160,6 +162,7 @@ function parseResultSlot(raw: Record<string, unknown>, fallbackCount?: unknown):
   const count = typeof countSource === 'number' ? countSource : Number(countSource)
   return {
     id: normalizeId(id),
+    nameKey,
     count: Number.isFinite(count) && count >= 1 ? Math.floor(count) : 1,
   }
 }

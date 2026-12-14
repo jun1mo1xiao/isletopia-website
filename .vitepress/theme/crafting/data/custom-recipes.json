@@ -136,7 +136,8 @@
       "id": "minecraft:soul_soil"
     },
     "experience": 1,
-    "cookingtime": 150
+    "cookingtime": 150,
+    "scope": "岛屿通用"
   },
   "custom/gravel_from_cobblestone": {
     "type": "minecraft:blasting",
@@ -642,6 +643,117 @@
     },
     "result": {
       "id": "minecraft:copper_ingot"
+    }
+  },
+  "custom/soul_sand_from_sand": {
+    "type": "minecraft:smoking",
+    "ingredient": "minecraft:sand",
+    "result": {
+      "id": "minecraft:soul_sand"
+    },
+    "experience": 10,
+    "cookingtime": 150
+  },
+  "custom/allay_from_heart_of_the_sea": {
+    "type": "minecraft:campfire_cooking",
+    "ingredient": "minecraft:heart_of_the_sea",
+    "result": {
+      "id": "minecraft:egg",
+      "nameKey": "item.isletopia.allay_shell"
+    },
+    "experience": 0,
+    "cookingtime": 600,
+    "note": "营火上方同时生成 1 只悦灵。"
+  },
+  "custom/glow_berries_from_sweet_berries": {
+    "type": "minecraft:crafting_shapeless",
+    "scope": "李芒果机制",
+    "ingredients": [
+      "minecraft:sweet_berries",
+      "minecraft:glow_ink_sac"
+    ],
+    "result": {
+      "id": "minecraft:glow_berries"
+    }
+  },
+  "custom/tuff_from_blasting_andesite": {
+    "type": "minecraft:blasting",
+    "scope": "李芒果机制",
+    "ingredient": "minecraft:andesite",
+    "result": {
+      "id": "minecraft:tuff"
+    },
+    "experience": 0.1,
+    "cookingtime": 100
+  },
+  "custom/calcite_from_blasting_diorite": {
+    "type": "minecraft:blasting",
+    "scope": "李芒果机制",
+    "ingredient": "minecraft:diorite",
+    "result": {
+      "id": "minecraft:calcite"
+    },
+    "experience": 0.1,
+    "cookingtime": 100
+  },
+  "custom/iron_horse_armor": {
+    "type": "minecraft:crafting_shaped",
+    "scope": "困难空岛",
+    "pattern": [
+      "M M",
+      "MMM",
+      "M M"
+    ],
+    "key": {
+      "M": "minecraft:iron_ingot"
+    },
+    "result": {
+      "id": "minecraft:iron_horse_armor"
+    }
+  },
+  "custom/golden_horse_armor": {
+    "type": "minecraft:crafting_shaped",
+    "scope": "困难空岛",
+    "pattern": [
+      "M M",
+      "MMM",
+      "M M"
+    ],
+    "key": {
+      "M": "minecraft:gold_ingot"
+    },
+    "result": {
+      "id": "minecraft:golden_horse_armor"
+    }
+  },
+  "custom/copper_horse_armor": {
+    "type": "minecraft:crafting_shaped",
+    "scope": "困难空岛",
+    "pattern": [
+      "M M",
+      "MMM",
+      "M M"
+    ],
+    "key": {
+      "M": "minecraft:copper_ingot"
+    },
+    "result": {
+      "id": "minecraft:copper_horse_armor"
+    }
+  },
+  "custom/diamond_horse_armor": {
+    "type": "minecraft:crafting_shaped",
+    "scope": "困难空岛",
+    "pattern": [
+      "M M",
+      "MMM",
+      "M M"
+    ],
+    "key": {
+      "M": "minecraft:diamond"
+    },
+    "result": {
+      "id": "minecraft:diamond_horse_armor"
     }
   }
 }
