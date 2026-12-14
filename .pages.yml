@@ -405,7 +405,7 @@ content:
   - name: media-pages
     label: 资源与下载
     type: collection
-    path: media
+    path: resources
     filename: "{primary}.md"
     format: yaml-frontmatter
     view:
