@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useData } from 'vitepress'
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 
 const { frontmatter } = useData()
 
@@ -28,23 +28,27 @@ const rewards = computed<RewardRow[]>(() => {
 
 // 数量展示：1 个省略；数字用「×N」；模糊数量（如 1~2、不超过3）用括号补充
 function rewardLabel(r: RewardRow): string {
-  if (r.count === 1) return r.item
+  if (r.count === 1 || r.count === '1') return r.item
   if (typeof r.count === 'number') return `${r.item} ×${r.count}`
   return `${r.item}（${r.count}）`
 }
 
-// 截止日期：标准日期（YYYY-MM-DD）格式化展示并判断是否已结束（标红）；其余文本（如「长期」）原样展示
+// 只写日期时，北京时间当天仍可参加。客户端挂载后再标注是否已结束。
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
+
 const deadline = computed<{ text: string; expired: boolean } | null>(() => {
-  const raw: string | undefined = event.value?.deadline
+  const raw = event.value?.deadline
   if (!raw) return null
-  if (!/^\d{4}-\d{2}-\d{2}/.test(raw.trim())) return { text: raw, expired: false }
-  const date = new Date(raw)
-  if (isNaN(date.getTime())) return { text: raw, expired: false }
-  const expired = date.getTime() < Date.now()
-  const text =
-    date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' }) +
-    (expired ? '（已结束）' : '')
-  return { text, expired }
+  const day = raw instanceof Date ? raw.toISOString().slice(0, 10) : String(raw).trim()
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return { text: day, expired: false }
+  const start = new Date(`${day}T00:00:00+08:00`)
+  if (Number.isNaN(start.getTime())) return { text: day, expired: false }
+  const expired = mounted.value && Date.now() >= start.getTime() + 86_400_000
+  const text = start.toLocaleDateString('zh-CN', {
+    year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Shanghai'
+  })
+  return { text: expired ? `${text}（已结束）` : text, expired }
 })
 
 const contact = computed<string[]>(() => {

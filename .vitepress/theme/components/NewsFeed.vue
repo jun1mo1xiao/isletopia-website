@@ -9,7 +9,11 @@ const MAX_BATCH_SIZE = 24
 const PER_BATCH = Math.min(BATCH_SIZE, MAX_BATCH_SIZE)
 
 // 文章目录 md 原文（?raw 由 Vite 直接读盘），运行时按需加载
-const rawModules = import.meta.glob('/{blogs,events,changelog,notices}/**/*.md', {
+const rawModules = import.meta.glob([
+  '/{blogs,events,changelog,notices}/**/*.md',
+  '!/events/index.md',
+  '!/notices/这是一条公告模板.md'
+], {
   query: '?raw',
   import: 'default'
 })
@@ -36,6 +40,7 @@ const TYPE_OPTIONS: { id: TypeFilter; label: string }[] = [
 
 const articles = ref<Article[]>([])
 const loading = ref(true)
+const loadError = ref(false)
 const visibleCount = ref(PER_BATCH)
 const colCount = ref(PREFERRED_COLS.cols2)
 const layoutMode = ref<LayoutMode>('cols2')
@@ -86,17 +91,25 @@ const timelineGroups = computed<MonthGroup[]>(() => {
   return groups
 })
 
+function savePreference(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value)
+  } catch {
+    // 浏览器禁止存储时，偏好只在本页生效。
+  }
+}
+
 function applyLayout(mode: LayoutMode) {
   if (layoutMode.value === mode) return
   layoutMode.value = mode
-  localStorage.setItem(LAYOUT_STORAGE_KEY, mode)
+  savePreference(LAYOUT_STORAGE_KEY, mode)
   syncColumns()
 }
 
 function applyType(type: TypeFilter) {
   if (typeFilter.value === type) return
   typeFilter.value = type
-  localStorage.setItem(TYPE_STORAGE_KEY, type)
+  savePreference(TYPE_STORAGE_KEY, type)
   // 新类型从第一批重新分页，不继承上一类型已展开的批数
   visibleCount.value = PER_BATCH
 }
@@ -130,21 +143,29 @@ watch(
 )
 
 onMounted(async () => {
-  const saved = localStorage.getItem(LAYOUT_STORAGE_KEY)
-  if (saved === 'cols4' || saved === 'cols2' || saved === 'timeline') {
-    layoutMode.value = saved
+  try {
+    const saved = localStorage.getItem(LAYOUT_STORAGE_KEY)
+    if (saved === 'cols4' || saved === 'cols2' || saved === 'timeline') {
+      layoutMode.value = saved
+    }
+    const savedType = localStorage.getItem(TYPE_STORAGE_KEY)
+    if (savedType) typeFilter.value = savedType
+  } catch {
+    // 浏览器禁止存储时仍可正常浏览文章。
   }
-  const savedType = localStorage.getItem(TYPE_STORAGE_KEY)
-  if (savedType) typeFilter.value = savedType
   syncColumns()
   window.addEventListener('resize', syncColumns)
 
-  const entries = await Promise.all(
+  const results = await Promise.allSettled(
     Object.keys(rawModules).map(async (file) =>
       [file, (await rawModules[file]()) as string] as const
     )
   )
-  articles.value = buildArticles(entries)
+  if (unmounted) return
+  loadError.value = results.some((result) => result.status === 'rejected')
+  articles.value = buildArticles(results.flatMap((result) =>
+    result.status === 'fulfilled' ? [result.value] : []
+  ))
   // 持久化的类型可能已无对应文章（目录移除等），回退为全部
   if (
     typeFilter.value !== 'all' &&
@@ -288,6 +309,8 @@ onBeforeUnmount(() => {
       </div>
 
       <div v-if="hasMore" ref="sentinel" class="news-feed__status">正在加载…</div>
+      <p v-else-if="loadError" class="news-feed__status">有文章未能加载，请刷新页面重试。</p>
+      <p v-else-if="!filteredArticles.length" class="news-feed__status">暂时没有这类动态</p>
       <p v-else class="news-feed__status">已显示全部 {{ filteredArticles.length }} 条动态</p>
     </template>
   </div>

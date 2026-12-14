@@ -9,6 +9,7 @@ import { LINKS, NAV, SEO, SIDEBAR, SITE_INFO } from './theme/config'
 
 // 「动态」页聚合的文章目录（须与 NewsFeed.vue 的 glob 保持一致）
 const FEED_DIRS = ['blogs', 'events', 'changelog', 'notices']
+const hiddenArticles = new Set<string>()
 
 // —— 文章「最后修改时间」：取自 md 文件的 git 最后提交时间，无需手工维护 frontmatter ——
 const repoRoot = path.resolve(fileURLToPath(new URL('..', import.meta.url)))
@@ -26,6 +27,11 @@ function getFeedLastUpdatedMap(): Map<string, number> {
   if (feedLastUpdatedMap) return feedLastUpdatedMap
   const map = new Map<string, number>()
   try {
+    // 浅克隆的边界提交会把整批文章都记成同一天，缺少历史时只显示发布日期。
+    if (execSync('git rev-parse --is-shallow-repository', { cwd: repoRoot, encoding: 'utf8' }).trim() === 'true') {
+      feedLastUpdatedMap = map
+      return map
+    }
     // git log 按时间倒序输出，每个文件取第一个触及它的提交即最后修改时间
     // -c core.quotepath=false：保证中文文件名按 UTF-8 输出而非八进制转义
     const output = execSync(
@@ -97,7 +103,10 @@ export default defineConfig({
   title: SITE_INFO.name,
   description: SITE_INFO.description,
   lang: SITE_INFO.lang,
-  sitemap: { hostname: SEO.hostname },
+  sitemap: {
+    hostname: SEO.hostname,
+    transformItems: (items) => items.filter(({ url }) => !hiddenArticles.has(url))
+  },
   // 仓库说明和维护约定，不作为站点页面构建/收录；
   // staff/ 是管理组成员数据（frontmatter，仅供 StaffCarousel.vue 读取），同样不生成页面
   srcExclude: ['README.md', 'AGENTS.md', 'staff/*.md', 'notices/这是一条公告模板.md'],
@@ -135,8 +144,9 @@ export default defineConfig({
     if (isFeedArticle) {
       const ts = getFeedLastUpdatedMap().get(fp)
       if (ts) {
-        const d = new Date(ts * 1000)
-        frontmatter.lastUpdated = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+        frontmatter.lastUpdated = new Intl.DateTimeFormat('sv-SE', {
+          timeZone: 'Asia/Shanghai'
+        }).format(ts * 1000)
       }
     }
 
@@ -165,6 +175,7 @@ export default defineConfig({
     )
 
     if (isFeedArticle && frontmatter.hide === true) {
+      hiddenArticles.add(pagePath)
       frontmatter.head.push(['meta', { name: 'robots', content: 'noindex' }])
     }
 

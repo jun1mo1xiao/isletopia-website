@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { useData, useRoute, onContentUpdated } from 'vitepress'
+import { useData, onContentUpdated } from 'vitepress'
 import { ref, computed } from 'vue'
 import { CATEGORY_LABELS } from '../utils/articleFeed'
 import EventInfoTable from './EventInfoTable.vue'
 
-const { frontmatter } = useData()
-const route = useRoute()
+const { frontmatter, page } = useData()
 const containerRef = ref<HTMLElement | null>(null)
 const isInserted = ref(false)
 const isExpanded = ref(false)
@@ -24,7 +23,9 @@ const customFields = computed(() => {
 function formatDate(date: string | undefined): string {
   if (!date) return ''
   const d = new Date(date)
+  if (Number.isNaN(d.getTime())) return date
   return d.toLocaleDateString('zh-CN', {
+    timeZone: 'Asia/Shanghai',
     year: 'numeric',
     month: 'long',
     day: 'numeric'
@@ -64,7 +65,7 @@ onContentUpdated(() => {
   isExpanded.value = false
 
   // 只对「动态」文章页生效（目录与 NewsFeed.vue 的 glob 保持一致）
-  if (!/^\/(blogs|events|changelog|notices)\//.test(route.path)) return
+  if (!/^(blogs|events|changelog|notices)\//.test(page.value.relativePath)) return
 
   // 查找文档内容区域中的第一个 h1
   const h1 = document.querySelector('.vp-doc h1')
