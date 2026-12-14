@@ -1,6 +1,6 @@
 ---
 title: MCMOD 评分活动
-description: 点赞、收藏并评分后可申请 1 颗海洋之心，认真写下游玩体验还有机会加领 1 颗。另有累计评分人数奖励。
+description: 核对参与期次。按「活动说明 1」点赞、收藏并评分后可申请 1 颗海洋之心，认真写下游玩体验还有机会加领 1 颗。另有累计评分人数奖励。
 date: 2026-09-13
 hide: false
 tags:
@@ -11,7 +11,7 @@ author:
   - 梦幻之屿管理组
 event:
   type: 评分类
-  deadline: 长期
+  deadline: 各期以活动说明为准
   platform: MCMOD
   link: https://play.mcmod.cn/sv20187897.html
   rewards:
@@ -19,7 +19,7 @@ event:
       count: 个人评分 1–2 颗
     - item: 累计人数奖励
       count: 每达成一档 1 颗
-  limit: 请在评分区提交真实游玩体验。只在评论区留言不算评分。
+  limit: 下列奖励对应「活动说明 1」。请在评分区提交真实游玩体验。只在评论区留言不算评分。
   contact:
     - jun1mo1xiao
     - MiaoMiao777
@@ -28,6 +28,10 @@ layout: doc
 ---
 
 # MCMOD 评分活动
+
+按 **G → 活动中心 → MCMOD评分**，也可以输入 `/openDialog /activity/mcmod`。**各期的奖励和领取方式可能不同。** 下文对应[活动说明 1](https://txc.qq.com/products/414594/faqs-more?id=154229)。已经参加过的玩家，请先核对当时的期次。
+
+[活动说明 2](https://txc.qq.com/products/414594/faqs-more?id=154228) · [活动说明 3](https://txc.qq.com/products/414594/faqs-more?id=154232) · [活动说明 4](https://txc.qq.com/products/414594/faqs-more?id=159436)
 
 ## 提交评分
 

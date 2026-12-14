@@ -26,9 +26,11 @@ layout: doc
 
 # NameMC 点赞奖励
 
-1. 登录 NameMC，确认关联的 Minecraft Java 版正版账号与自己进服使用的账号一致。
-2. 打开[梦幻之屿的 NameMC 页面](https://zh-cn.namemc.com/server/play.molean.com)，核对地址 `play.molean.com`，点击爱心点赞。
-3. 回到游戏输入 **`/likereward`**。领取记录跟随游戏账号，修改游戏名不会重置。
+按 **G → 活动中心 → NameMC点赞**，也可以输入 `/openDialog /activity/namemc`。
+
+1. 登录 NameMC，确认关联的 Minecraft Java 版正版账号与自己进服使用的账号一致。注册时建议使用非 QQ 邮箱。
+2. 点击「前往点赞页面」，或直接打开[梦幻之屿的 NameMC 页面](https://zh-cn.namemc.com/server/play.molean.com)，核对地址 `play.molean.com`，点击爱心点赞。
+3. 回到游戏，点「领取点赞奖励」或输入 **`/likereward`**，在聊天栏查看结果。领取记录跟随游戏账号，修改游戏名不会重置。
 
 ## 奖励在哪里
 
