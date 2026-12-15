@@ -6,7 +6,7 @@ hide: true
 
 # 活动一览
 
-按 **G → 活动中心**，或在聊天栏输入 `/openDialog /activity`，可找到「苦力怕论坛顶贴」「NameMC点赞」「MCMOD评分」、小游戏和极限生存挑战。
+按 **G → 活动中心**，或在聊天栏输入 `/openDialog /activity`，可找到「苦力怕论坛顶帖」「NameMC点赞」「MCMOD评分」、小游戏和极限生存挑战。
 
 ## 在游戏里领取
 
