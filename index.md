@@ -39,7 +39,7 @@ features:
     - img: /images/features/egg.png
       title: 鸡因空岛
       link: /wiki/岛屿特性/基因鸡
-      desc: 由管理员创建。先在 8×8 的正方形草地上围好鸡舍，再用四只种鸡试配，和岛员一起收集 64 条资源品系。
+      desc: 先在 8×8 的正方形草地上围好鸡舍，再用四只种鸡试配，和岛员一起收集 64 条资源品系。
   moreText: 查看全部特色玩法
   moreLink: /wiki/新手必看/特色玩法
 
