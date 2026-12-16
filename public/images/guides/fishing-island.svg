@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" role="img">
+  <title>钓鱼空岛俯视，中央四格水源，外圈十二格石头，站在池边向水里抛竿</title>
+  <style>
+    text {font: 500 21px system-ui, sans-serif; fill: #e6f2ff}
+    .label {font-weight: 700; fill: #fff}
+    .tip {font-size: 19px; fill: #b9d1e3}
+    .sun {font-weight: 700; fill: #ffdc8b}
+    .mint {font-weight: 700; fill: #8ee5c9}
+    image {image-rendering: pixelated}
+  </style>
+  <rect width="600" height="240" rx="16" fill="#142e42"/>
+  <defs>
+    <pattern id="stone" width="52" height="52" patternUnits="userSpaceOnUse">
+      <rect x="1" y="1" width="50" height="50" rx="3" fill="#94a8b7"/>
+      <path fill="#8295a5" d="M7 7h14v7h9v6H14v-6H7zM31 31h13v10H31z"/>
+    </pattern>
+    <pattern id="pool" width="52" height="52" patternUnits="userSpaceOnUse">
+      <rect x="1" y="1" width="50" height="50" rx="3" fill="#338db6"/>
+      <path d="M8 9h16m0 6h12" stroke="#70cbdc" stroke-width="4"/>
+    </pattern>
+  </defs>
+  <g transform="translate(26 16)">
+    <path d="M0 0h208v208H0zM52 52v104h104V52z" fill="url(#stone)" fill-rule="evenodd"/>
+    <rect x="52" y="52" width="104" height="104" fill="url(#pool)"/>
+    <rect x="5" y="109" width="42" height="42" rx="4" fill="#ffda8b" stroke="#533c28" stroke-width="3"/>
+    <path d="M30 132L126 78" stroke="#162e4a" stroke-width="4" stroke-dasharray="7 5"/>
+    <path d="M118 66h22v22h-22z" fill="#fff" stroke="#162e4a" stroke-width="3"/>
+    <path d="M119 67h20v10h-20z" fill="#e65c40"/>
+  </g>
+  <text x="270" y="54" class="label">开局平台 · 俯视</text>
+  <text x="270" y="96" class="tip">外圈 12 格石头，中央 2×2 水源</text>
+  <text x="270" y="144" class="sun">黄格是建议站位</text>
+  <text x="270" y="180">把鱼漂抛进水里</text>
+  <text x="270" y="211">头顶两格处留空领奖励</text>
+</svg>

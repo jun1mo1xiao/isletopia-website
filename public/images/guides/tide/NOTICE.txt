@@ -1,0 +1,5 @@
+Tide 2 by Lightning-64 and contributors
+https://github.com/Lightning-64/Tide-2/tree/876b95f31328f4e698d5150f7d840ab033d1b06d
+
+PNG files in this folder are unmodified item textures distributed in
+source form under MPL-2.0. See LICENSE-Tide-2.txt.

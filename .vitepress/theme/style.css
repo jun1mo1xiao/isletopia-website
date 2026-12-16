@@ -445,3 +445,47 @@ html.home-over-video .VPNavAppearance .icon [class^='vpi-'] {
 .Layout .VPSidebar {
   bottom: var(--vp-footer-visible, 0px);
 }
+
+/* 图鉴中的长条贴图只显示第一帧，名称由相邻的正文提供。 */
+.vp-doc :is(table, .guide-strip) img[src*="/images/guides/"] {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  object-position: top;
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+
+.vp-doc .guide-strip ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 106px), 1fr));
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+
+.vp-doc .guide-strip ul > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 14px 4px 10px;
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.vp-doc .guide-strip strong {
+  color: var(--vp-c-text-1);
+  font-size: 15px;
+}
+
+.vp-doc .guide-strip img[src*="/images/guides/"] {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+}

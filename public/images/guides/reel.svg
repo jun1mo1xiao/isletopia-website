@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" role="img">
+  <title>收线示意，黄标未进入绿区时等待，进入后按一下潜行</title>
+  <style>
+    text {font: 500 21px system-ui, sans-serif; fill: #e6f2ff}
+    .label {font-weight: 700; fill: #fff}
+    .tip {font-size: 19px; fill: #b9d1e3}
+    .sun {font-weight: 700; fill: #ffdc8b}
+    .mint {font-weight: 700; fill: #8ee5c9}
+    image {image-rendering: pixelated}
+  </style>
+  <rect width="600" height="330" rx="16" fill="#142e42"/>
+  <g transform="translate(24 19)">
+    <rect width="202" height="166" rx="10" fill="#0c2031"/>
+    <g transform="translate(26 8)">
+      <defs><pattern id="water" width="30" height="30" patternUnits="userSpaceOnUse">
+        <rect x="1" y="1" width="28" height="28" rx="3" fill="#338db6"/>
+        <path d="M6 6h9m0 4h8" stroke="#65bcd3" stroke-width="3"/>
+      </pattern></defs>
+      <rect width="150" height="150" fill="url(#water)"/>
+      <path d="M76 69L36 12" stroke="#133043" stroke-width="3"/>
+      <path d="M65 65h20v20H65z" fill="#fff" stroke="#102c44" stroke-width="3"/>
+      <path d="M66 66h18v9H66z" fill="#ed5e45"/>
+    </g>
+  </g>
+  <text x="254" y="48" class="label">鱼漂落在水池正中</text>
+  <text x="254" y="84" class="tip">长宽各 5 格，水深 2 格</text>
+  <text x="254" y="116" class="tip">两层共 50 格水，池底另铺</text>
+  <text x="254" y="155" class="mint">抛竿后查 /tide 水域</text>
+  <path d="M24 206H576" stroke="#3c586c"/>
+    <g transform="translate(26 226)">
+      <rect width="292" height="36" rx="6" fill="#0c2031"/>
+      <path d="M10 18h272" stroke="#587186" stroke-width="22" stroke-dasharray="8 4"/>
+      <path d="M118 18h104" stroke="#58d399" stroke-width="22" stroke-dasharray="8 4"/>
+      <path d="M62 4v28" stroke="#ffda6d" stroke-width="8"/>
+      <text x="308" y="26" class="label">等游标入绿</text>
+      <text x="520" y="26" text-anchor="end" class="tip">先等候</text>
+    </g>
+    <g transform="translate(26 274)">
+      <rect width="292" height="36" rx="6" fill="#0c2031"/>
+      <path d="M10 18h272" stroke="#587186" stroke-width="22" stroke-dasharray="8 4"/>
+      <path d="M118 18h104" stroke="#58d399" stroke-width="22" stroke-dasharray="8 4"/>
+      <path d="M170 4v28" stroke="#ffda6d" stroke-width="8"/>
+      <text x="308" y="26" class="sun">现在按潜行</text>
+      <text x="520" y="26" text-anchor="end" class="tip">按一下</text>
+    </g>
+</svg>

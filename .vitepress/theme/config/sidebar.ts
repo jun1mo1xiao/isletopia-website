@@ -63,7 +63,7 @@ export const SIDEBAR: DefaultTheme.Sidebar = {
         { text: '凡家物语', link: '/wiki/岛屿特性/凡家物语' },
         { text: '农夫乐事', link: '/wiki/岛屿特性/农夫乐事' },
         { text: '千古乐事', link: '/wiki/岛屿特性/千古乐事' },
-        { text: '四季钓鱼', link: '/wiki/岛屿特性/四季钓鱼' },
+        { text: '四季钓鱼（Tide）', link: '/wiki/岛屿特性/四季钓鱼' },
         { text: '家具', link: '/wiki/岛屿特性/家具' },
         { text: '无尽贪婪', link: '/wiki/岛屿特性/无尽贪婪' },
         { text: '粘液科技', link: '/wiki/岛屿特性/粘液科技' },
