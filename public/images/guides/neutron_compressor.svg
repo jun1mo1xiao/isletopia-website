@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 490" role="img">
+  <title>中子压缩机的极限工作台摆法，从上到下为第一、二、三页</title>
+  <style>
+    text {font-size: 22px; font-weight: 500; font-family: system-ui, sans-serif; fill: #e6f2ff}
+    .label {font-weight: 700; fill: #fff}
+    .tip {font-size: 19px; fill: #b9d1e3}
+    .sun {font-weight: 700; fill: #ffdc8b}
+    .mint {font-weight: 700; fill: #8ee5c9}
+    image {image-rendering: optimizeSpeed; image-rendering: pixelated}
+  </style>
+  <rect width="600" height="490" rx="16" fill="#142e42"/>
+  <defs>
+    <rect id="slot" width="36" height="36" rx="3" fill="#3a5567"/>
+    <svg id="I" width="32" height="32" overflow="hidden"><image width="32" height="32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAcElEQVR42rXRMQ4AERCFYfc/jS2nfCeQbVRbqBSi2hMskxCTUUiWLwrFiD+Y2zmwspkusD5jALxSblJKUQJQD8RlRGQua5+Z0PhBGRZJukrfsCMpDHynk7IU2Zkk3bb0St2ZpFAsfpyO+Z2EGWJ1o3yPeZRBEj1y+QAAAABJRU5ErkJggg=="/></svg>
+    <svg id="H" width="32" height="32" overflow="hidden"><image width="32" height="32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAGFBMVEUAAABiYWJSVVJKTEpBREE+Pj44ODgwMDAGhTNBAAAAAXRSTlMAQObYZgAAAFVJREFUeNqNj0sKwFAIA2M05v43LpXXz1sUOrsZJCD+kYulyl5kjbPbQzcNQCLHi5QwpeKEZV0jGsq4Z8msxyFGRL4CFME0sJ2U8S6Rm0MsYy/+evQAGRYBzooBnPsAAAAASUVORK5CYII="/></svg>
+    <svg id="C" width="32" height="32" overflow="hidden"><image width="32" height="32" href="data:image/png;base64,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"/></svg>
+    <svg id="N" width="32" height="32" overflow="hidden"><image width="32" height="96" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAwCAYAAAAYX/pXAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAeuwAAHrsBvADriAAAAAd0SU1FB90DERQgJpHXRYgAAAAadEVYdFNvZnR3YXJlAFBhaW50Lk5FVCB2My41LjExR/NCNwAAAo5JREFUSEvtll1uGjEQx30CTsBNOAuPXIHXPlSqRFXRNCQhQCBAgPD9mYQECCFpUiVt00qVWqmtepYp/1nZsbeWqdXXPvy869n5z3h3PbMriOifsBp9sBptNLu3tLM/XJ+admMSJr3dplJ1RtXGkqLRKFOuLdaXnnwMAcgWJtTq3dH2Xp8FYu0SiUQUsOG69OehUr+kwuGUlyhFYaEOfGrNFQcRxcoFxWIxJXIJU6mUQb11SyJXPGURgmwSwUen3X8g8TrTUVllEJcIJJNJplJfkciXzlQ23FsikXCKJOl0OlgBXks8HmdsAcKiVu+eeqOPNJ1/Cx4ihtHpowqCALoI5EsX1B8/0mz5nUU66uTFy6oKgEzFyoKXWK5drS+bIh1jgg2CbHg9ut2F1eiD1eiD1eiD1eiD1WgDVXp0/OcbMSZhdnMj6g7vuQdgk4E3u731pScfQwBQpnv5Mdc8BOHqhA2rkf48oKQhQveRIldZw+egfM5BePNgz0uRS6hXKRhMPpFAVogQZJNILzIwPPlMYv/gRGWVQVwiIIsMBcYNRWbDvfn0g87gfXALPv0AXajauKbF6mfwEDFksgNnP5hMv1AmO+Yj/HXUyautptEP4JwrnnNfkD42jMnWTpd7wf9+4IfVaAMljc9g2G5MwqBs8eUC2GRg4/8BsqC09U+93Opyu2P3Sn8eDo/mLEIzkSJXWcOnN3rgIAJ9DnteilxCvUrB2exr8HAgQpBNIr3IQKl6GSxfZpVBXCIgi2x+9YNEo32jsuHefPrB8uZX8IPh0w8a7TvuBbXm2+AhYtB/Mmz9oDv8wAL8XMBfR53IziT7wXHnHfc8ZJQ+NozJs+cFFkCs211YjT5YjX8Pid8dtZOW74prNwAAAABJRU5ErkJggg=="/></svg>
+    <svg id="R" width="32" height="32" overflow="hidden"><image width="32" height="32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAD1BMVEXmIAi9IAikGAiUFABzDABFTPGwAAAAV0lEQVR42gXBgWHDQBAEIebcf8fRbwAAQLLELHZQR51I2sns3haVtps9UgX4u+24DdgvcgmwecfegGnOzLwZ4/CT+2QmKS2jbykCwztbvtHMJCYZDADAP7Y+Nw/1IQEFAAAAAElFTkSuQmCC"/></svg>
+    <svg id="O" width="32" height="32" overflow="hidden"><image width="32" height="32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAA7CAAAOwgEVKEqAAAAKT2lDQ1BQaG90b3Nob3AgSUNDIHByb2ZpbGUAAHjanVNnVFPpFj333vRCS4iAlEtvUhUIIFJCi4AUkSYqIQkQSoghodkVUcERRUUEG8igiAOOjoCMFVEsDIoK2AfkIaKOg6OIisr74Xuja9a89+bN/rXXPues852zzwfACAyWSDNRNYAMqUIeEeCDx8TG4eQuQIEKJHAAEAizZCFz/SMBAPh+PDwrIsAHvgABeNMLCADATZvAMByH/w/qQplcAYCEAcB0kThLCIAUAEB6jkKmAEBGAYCdmCZTAKAEAGDLY2LjAFAtAGAnf+bTAICd+Jl7AQBblCEVAaCRACATZYhEAGg7AKzPVopFAFgwABRmS8Q5ANgtADBJV2ZIALC3AMDOEAuyAAgMADBRiIUpAAR7AGDIIyN4AISZABRG8lc88SuuEOcqAAB4mbI8uSQ5RYFbCC1xB1dXLh4ozkkXKxQ2YQJhmkAuwnmZGTKBNA/g88wAAKCRFRHgg/P9eM4Ors7ONo62Dl8t6r8G/yJiYuP+5c+rcEAAAOF0ftH+LC+zGoA7BoBt/qIl7gRoXgugdfeLZrIPQLUAoOnaV/Nw+H48PEWhkLnZ2eXk5NhKxEJbYcpXff5nwl/AV/1s+X48/Pf14L7iJIEyXYFHBPjgwsz0TKUcz5IJhGLc5o9H/LcL//wd0yLESWK5WCoU41EScY5EmozzMqUiiUKSKcUl0v9k4t8s+wM+3zUAsGo+AXuRLahdYwP2SycQWHTA4vcAAPK7b8HUKAgDgGiD4c93/+8//UegJQCAZkmScQAAXkQkLlTKsz/HCAAARKCBKrBBG/TBGCzABhzBBdzBC/xgNoRCJMTCQhBCCmSAHHJgKayCQiiGzbAdKmAv1EAdNMBRaIaTcA4uwlW4Dj1wD/phCJ7BKLyBCQRByAgTYSHaiAFiilgjjggXmYX4IcFIBBKLJCDJiBRRIkuRNUgxUopUIFVIHfI9cgI5h1xGupE7yAAygvyGvEcxlIGyUT3UDLVDuag3GoRGogvQZHQxmo8WoJvQcrQaPYw2oefQq2gP2o8+Q8cwwOgYBzPEbDAuxsNCsTgsCZNjy7EirAyrxhqwVqwDu4n1Y8+xdwQSgUXACTYEd0IgYR5BSFhMWE7YSKggHCQ0EdoJNwkDhFHCJyKTqEu0JroR+cQYYjIxh1hILCPWEo8TLxB7iEPENyQSiUMyJ7mQAkmxpFTSEtJG0m5SI+ksqZs0SBojk8naZGuyBzmULCAryIXkneTD5DPkG+Qh8lsKnWJAcaT4U+IoUspqShnlEOU05QZlmDJBVaOaUt2ooVQRNY9aQq2htlKvUYeoEzR1mjnNgxZJS6WtopXTGmgXaPdpr+h0uhHdlR5Ol9BX0svpR+iX6AP0dwwNhhWDx4hnKBmbGAcYZxl3GK+YTKYZ04sZx1QwNzHrmOeZD5lvVVgqtip8FZHKCpVKlSaVGyovVKmqpqreqgtV81XLVI+pXlN9rkZVM1PjqQnUlqtVqp1Q61MbU2epO6iHqmeob1Q/pH5Z/YkGWcNMw09DpFGgsV/jvMYgC2MZs3gsIWsNq4Z1gTXEJrHN2Xx2KruY/R27iz2qqaE5QzNKM1ezUvOUZj8H45hx+Jx0TgnnKKeX836K3hTvKeIpG6Y0TLkxZVxrqpaXllirSKtRq0frvTau7aedpr1Fu1n7gQ5Bx0onXCdHZ4/OBZ3nU9lT3acKpxZNPTr1ri6qa6UbobtEd79up+6Ynr5egJ5Mb6feeb3n+hx9L/1U/W36p/VHDFgGswwkBtsMzhg8xTVxbzwdL8fb8VFDXcNAQ6VhlWGX4YSRudE8o9VGjUYPjGnGXOMk423GbcajJgYmISZLTepN7ppSTbmmKaY7TDtMx83MzaLN1pk1mz0x1zLnm+eb15vft2BaeFostqi2uGVJsuRaplnutrxuhVo5WaVYVVpds0atna0l1rutu6cRp7lOk06rntZnw7Dxtsm2qbcZsOXYBtuutm22fWFnYhdnt8Wuw+6TvZN9un2N/T0HDYfZDqsdWh1+c7RyFDpWOt6azpzuP33F9JbpL2dYzxDP2DPjthPLKcRpnVOb00dnF2e5c4PziIuJS4LLLpc+Lpsbxt3IveRKdPVxXeF60vWdm7Obwu2o26/uNu5p7ofcn8w0nymeWTNz0MPIQ+BR5dE/C5+VMGvfrH5PQ0+BZ7XnIy9jL5FXrdewt6V3qvdh7xc+9j5yn+M+4zw33jLeWV/MN8C3yLfLT8Nvnl+F30N/I/9k/3r/0QCngCUBZwOJgUGBWwL7+Hp8Ib+OPzrbZfay2e1BjKC5QRVBj4KtguXBrSFoyOyQrSH355jOkc5pDoVQfujW0Adh5mGLw34MJ4WHhVeGP45wiFga0TGXNXfR3ENz30T6RJZE3ptnMU85ry1KNSo+qi5qPNo3ujS6P8YuZlnM1VidWElsSxw5LiquNm5svt/87fOH4p3iC+N7F5gvyF1weaHOwvSFpxapLhIsOpZATIhOOJTwQRAqqBaMJfITdyWOCnnCHcJnIi/RNtGI2ENcKh5O8kgqTXqS7JG8NXkkxTOlLOW5hCepkLxMDUzdmzqeFpp2IG0yPTq9MYOSkZBxQqohTZO2Z+pn5mZ2y6xlhbL+xW6Lty8elQfJa7OQrAVZLQq2QqboVFoo1yoHsmdlV2a/zYnKOZarnivN7cyzytuQN5zvn//tEsIS4ZK2pYZLVy0dWOa9rGo5sjxxedsK4xUFK4ZWBqw8uIq2Km3VT6vtV5eufr0mek1rgV7ByoLBtQFr6wtVCuWFfevc1+1dT1gvWd+1YfqGnRs+FYmKrhTbF5cVf9go3HjlG4dvyr+Z3JS0qavEuWTPZtJm6ebeLZ5bDpaql+aXDm4N2dq0Dd9WtO319kXbL5fNKNu7g7ZDuaO/PLi8ZafJzs07P1SkVPRU+lQ27tLdtWHX+G7R7ht7vPY07NXbW7z3/T7JvttVAVVN1WbVZftJ+7P3P66Jqun4lvttXa1ObXHtxwPSA/0HIw6217nU1R3SPVRSj9Yr60cOxx++/p3vdy0NNg1VjZzG4iNwRHnk6fcJ3/ceDTradox7rOEH0x92HWcdL2pCmvKaRptTmvtbYlu6T8w+0dbq3nr8R9sfD5w0PFl5SvNUyWna6YLTk2fyz4ydlZ19fi753GDborZ752PO32oPb++6EHTh0kX/i+c7vDvOXPK4dPKy2+UTV7hXmq86X23qdOo8/pPTT8e7nLuarrlca7nuer21e2b36RueN87d9L158Rb/1tWeOT3dvfN6b/fF9/XfFt1+cif9zsu72Xcn7q28T7xf9EDtQdlD3YfVP1v+3Njv3H9qwHeg89HcR/cGhYPP/pH1jw9DBY+Zj8uGDYbrnjg+OTniP3L96fynQ89kzyaeF/6i/suuFxYvfvjV69fO0ZjRoZfyl5O/bXyl/erA6xmv28bCxh6+yXgzMV70VvvtwXfcdx3vo98PT+R8IH8o/2j5sfVT0Kf7kxmTk/8EA5jz/GMzLdsAAAAgY0hSTQAAeiUAAICDAAD5/wAAgOkAAHUwAADqYAAAOpgAABdvkl/FRgAAAbBJREFUeNo8kj2OVEEMhMtlu9/MJishLVwAQs5ADgfg4oSIEAlC9HZn+sc2QWvXQUtutVVVn1u+fvu+IiJWrtVn7/0ea5EUUkRG75kREZlRVWN0+/P396+fPyKC5ForM+W1AACIiN2S/Pjps605e+/u7t4yU1XNTIQRy91776qqqq0dvXcAVpUirEJmiIiZ995FQOoY4ziOOaeqrjV7vwMgIECJYK0lIpnZWtsGgN0eEaGqJCPCAFSVCC+XIzPnnFVFUgQkq2rOAWCMkZlbAZlFSkRWlaoC2FJVla9F0sxJGgBSSF1rttb2TFVt5U1p35AiIgQqM2+3FxE5z/Pt3dYRETNz99YaSVWz7di9vSIaVfk2ts/Wjog151xrGoC1FqljJFCbz7YhIlWlamN0d2/tOI6LVdUOt91HLBGqWma4OyAieHx8bK09Pz+b+Q7N42ibGmARiyTJKlwul+v1ehzNzPamCUBVI9LMAbjbXpyqmenDw1WVVVWF/c1sI4+IiLXJ7KBzjgie5+nuZkaO1pqZ24f3756evlAkMgExs4jsfdxu9/v99rZHUlX1PP/9HwB25jmXZbl03wAAAABJRU5ErkJggg=="/></svg>
+  </defs>
+  <text class="label" x="408" y="50">中子压缩机</text>
+  <use href="#I" x="410" y="92"/><text x="452" y="115" class="tip">铁块 ×17</text>
+  <use href="#H" x="410" y="156"/><text x="452" y="179" class="tip">漏斗 ×3</text>
+  <use href="#C" x="410" y="220"/><text x="452" y="243" class="tip">水晶矩阵锭 ×10</text>
+  <use href="#N" x="410" y="284"/><text x="452" y="307" class="tip">中子素锭 ×16</text>
+  <use href="#R" x="410" y="348"/><text x="452" y="371" class="tip">红石块 ×2</text>
+  <use href="#O" x="410" y="412"/><text x="452" y="435" class="tip">中子素块 ×1</text>
+  <rect x="14" y="16" width="368" height="128" rx="8" fill="#0d2030"/>
+  <use href="#slot" x="20" y="22"/><use href="#I" x="22" y="24"/>
+  <use href="#slot" x="60" y="22"/><use href="#I" x="62" y="24"/>
+  <use href="#slot" x="100" y="22"/><use href="#I" x="102" y="24"/>
+  <use href="#slot" x="140" y="22"/><use href="#H" x="142" y="24"/>
+  <use href="#slot" x="180" y="22"/><use href="#H" x="182" y="24"/>
+  <use href="#slot" x="220" y="22"/><use href="#H" x="222" y="24"/>
+  <use href="#slot" x="260" y="22"/><use href="#I" x="262" y="24"/>
+  <use href="#slot" x="300" y="22"/><use href="#I" x="302" y="24"/>
+  <use href="#slot" x="340" y="22"/><use href="#I" x="342" y="24"/>
+  <use href="#slot" x="20" y="62"/><use href="#C" x="22" y="64"/>
+  <use href="#slot" x="60" y="62"/>
+  <use href="#slot" x="100" y="62"/><use href="#N" x="102" y="64"/>
+  <use href="#slot" x="140" y="62"/>
+  <use href="#slot" x="180" y="62"/>
+  <use href="#slot" x="220" y="62"/>
+  <use href="#slot" x="260" y="62"/><use href="#N" x="262" y="64"/>
+  <use href="#slot" x="300" y="62"/>
+  <use href="#slot" x="340" y="62"/><use href="#C" x="342" y="64"/>
+  <use href="#slot" x="20" y="102"/><use href="#I" x="22" y="104"/>
+  <use href="#slot" x="60" y="102"/>
+  <use href="#slot" x="100" y="102"/><use href="#N" x="102" y="104"/>
+  <use href="#slot" x="140" y="102"/>
+  <use href="#slot" x="180" y="102"/>
+  <use href="#slot" x="220" y="102"/>
+  <use href="#slot" x="260" y="102"/><use href="#N" x="262" y="104"/>
+  <use href="#slot" x="300" y="102"/>
+  <use href="#slot" x="340" y="102"/><use href="#I" x="342" y="104"/>
+  <rect x="14" y="160" width="368" height="128" rx="8" fill="#0d2030"/>
+  <use href="#slot" x="20" y="166"/><use href="#C" x="22" y="168"/>
+  <use href="#slot" x="60" y="166"/>
+  <use href="#slot" x="100" y="166"/><use href="#N" x="102" y="168"/>
+  <use href="#slot" x="140" y="166"/>
+  <use href="#slot" x="180" y="166"/>
+  <use href="#slot" x="220" y="166"/>
+  <use href="#slot" x="260" y="166"/><use href="#N" x="262" y="168"/>
+  <use href="#slot" x="300" y="166"/>
+  <use href="#slot" x="340" y="166"/><use href="#C" x="342" y="168"/>
+  <use href="#slot" x="20" y="206"/><use href="#R" x="22" y="208"/>
+  <use href="#slot" x="60" y="206"/><use href="#N" x="62" y="208"/>
+  <use href="#slot" x="100" y="206"/><use href="#N" x="102" y="208"/>
+  <use href="#slot" x="140" y="206"/>
+  <use href="#slot" x="180" y="206"/><use href="#O" x="182" y="208"/>
+  <use href="#slot" x="220" y="206"/>
+  <use href="#slot" x="260" y="206"/><use href="#N" x="262" y="208"/>
+  <use href="#slot" x="300" y="206"/><use href="#N" x="302" y="208"/>
+  <use href="#slot" x="340" y="206"/><use href="#R" x="342" y="208"/>
+  <use href="#slot" x="20" y="246"/><use href="#C" x="22" y="248"/>
+  <use href="#slot" x="60" y="246"/>
+  <use href="#slot" x="100" y="246"/><use href="#N" x="102" y="248"/>
+  <use href="#slot" x="140" y="246"/>
+  <use href="#slot" x="180" y="246"/>
+  <use href="#slot" x="220" y="246"/>
+  <use href="#slot" x="260" y="246"/><use href="#N" x="262" y="248"/>
+  <use href="#slot" x="300" y="246"/>
+  <use href="#slot" x="340" y="246"/><use href="#C" x="342" y="248"/>
+  <rect x="14" y="304" width="368" height="128" rx="8" fill="#0d2030"/>
+  <use href="#slot" x="20" y="310"/><use href="#I" x="22" y="312"/>
+  <use href="#slot" x="60" y="310"/>
+  <use href="#slot" x="100" y="310"/><use href="#N" x="102" y="312"/>
+  <use href="#slot" x="140" y="310"/>
+  <use href="#slot" x="180" y="310"/>
+  <use href="#slot" x="220" y="310"/>
+  <use href="#slot" x="260" y="310"/><use href="#N" x="262" y="312"/>
+  <use href="#slot" x="300" y="310"/>
+  <use href="#slot" x="340" y="310"/><use href="#I" x="342" y="312"/>
+  <use href="#slot" x="20" y="350"/><use href="#C" x="22" y="352"/>
+  <use href="#slot" x="60" y="350"/>
+  <use href="#slot" x="100" y="350"/><use href="#N" x="102" y="352"/>
+  <use href="#slot" x="140" y="350"/>
+  <use href="#slot" x="180" y="350"/>
+  <use href="#slot" x="220" y="350"/>
+  <use href="#slot" x="260" y="350"/><use href="#N" x="262" y="352"/>
+  <use href="#slot" x="300" y="350"/>
+  <use href="#slot" x="340" y="350"/><use href="#C" x="342" y="352"/>
+  <use href="#slot" x="20" y="390"/><use href="#I" x="22" y="392"/>
+  <use href="#slot" x="60" y="390"/><use href="#I" x="62" y="392"/>
+  <use href="#slot" x="100" y="390"/><use href="#I" x="102" y="392"/>
+  <use href="#slot" x="140" y="390"/><use href="#C" x="142" y="392"/>
+  <use href="#slot" x="180" y="390"/><use href="#I" x="182" y="392"/>
+  <use href="#slot" x="220" y="390"/><use href="#C" x="222" y="392"/>
+  <use href="#slot" x="260" y="390"/><use href="#I" x="262" y="392"/>
+  <use href="#slot" x="300" y="390"/><use href="#I" x="302" y="392"/>
+  <use href="#slot" x="340" y="390"/><use href="#I" x="342" y="392"/>
+  <text class="mint" x="408" y="466">每三行翻一页</text>
+</svg>

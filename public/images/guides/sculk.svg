@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" role="img">
+  <title>普通工作台合成幽匿工作台，再用幽匿工作台做钻石晶格</title>
+  <style>
+    text {font-size: 22px; font-weight: 500; font-family: system-ui, sans-serif; fill: #e6f2ff}
+    .label {font-weight: 700; fill: #fff}
+    .tip {font-size: 19px; fill: #b9d1e3}
+    .sun {font-weight: 700; fill: #ffdc8b}
+    .mint {font-weight: 700; fill: #8ee5c9}
+    image {image-rendering: optimizeSpeed; image-rendering: pixelated}
+  </style>
+  <rect width="600" height="330" rx="16" fill="#142e42"/>
+  <defs>
+    <rect id="slot" width="66" height="66" rx="6" fill="#3b5568"/>
+    <image id="D" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAIVBMVEUAAAD////V//ah++hK7dks4NggxbUaqqcckZoRcnoUXlN/hNeyAAAAAXRSTlMAQObYZgAAAFxJREFUeNqNjzkOxDAMAyORS1n8/4MXyGEnQIpMN1Po2L7S3f3wiMi+O4mUbw4kKK8QGUl6OQmUyldIAhgrhABw1BWSrKqSxjnELEmqucW/I2Ae4kEC8jbxzvubfzBNAqq5tnU2AAAAAElFTkSuQmCC"/>
+    <image id="S" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAHlBMVEUAAAD9/6ja4uLg4nfL1ta5ycnS0gCIpKRkkJBVa2uOynhjAAAAAXRSTlMAQObYZgAAAEpJREFUeNpjwA4aoDRHJZTRrj4BwmgVhTA6SkQqQSyOUhcR10qQCkXBZMHwCSARV9NwsL6ZJaKVENVTxaHap7tDGZyVDFAwAdliAFlNENjnSBVaAAAAAElFTkSuQmCC"/>
+    <image id="E" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAJ1BMVEUAAADL/N215FqX0WuIw1pxrEllm31XkUNOg4YxY2QeSDUQLDEbKxAqU3maAAAAAXRSTlMAQObYZgAAAFxJREFUeNpjwAo4V0HpGR0Q1oy0tMwFQJqrTcg1bRaIkai8PCwbyFiZZHWqNHMDkBHqBWWkVp1yjdwAUhyyOCIbpHhGamnrbJA5Ozs6gEqAgHvnzN0QO7h3I9sMALZ6HlQBXYEgAAAAAElFTkSuQmCC"/>
+    <image id="X" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAadEVYdFNvZnR3YXJlAFBhaW50Lk5FVCB2My41LjExR/NCNwAAAMZJREFUOE+dkksOwjAMRH0AQKxZsGGBEL+2Kp/7n4yXTGySSq0Eo8h9dT2J08T+Ub+2bpXgWY3R7OGMxm0qKxo2KV7MrmanHOEuQ4woK7qV56zkKWJRpkRk+wzRCZmXgzJJYQA008Fh70BBY1B2QdMVZKhBn3nldwkaw9FhYohOAG0mCdoVnFWzBw5IExMD2K7g7fA1QFGndcnocxjutQHJsKCmQJeEFNMQNc75+AEi1wTpviVhkIdFaYn/yFBXg3cSNT/K7APmZhdhpTGAJgAAAABJRU5ErkJggg=="/>
+    <image id="O" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAD1BMVEU7J1QnHj0QDBwGAwsAAAFbDTSxAAAAaUlEQVR42gVAARGAMAj8mUA3AzhYAOUJoED/TB68Ut/xNLiFb9wVhfPpaybePs3KHJ+sqmRCVpCNBbG9+ekJvySq3hPVZI7qgl56aBihTmPph+Cyu4ng3kJ2vRSHMoQ+8FGHLU9o5FwkfyEoFb7iY82bAAAAAElFTkSuQmCC"/>
+    <image id="N" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAGFBMVEUAAACVhn5+YFllR0BdNCxKKB1BHhUkEQtwnJDrAAAAAXRSTlMAQObYZgAAAFNJREFUeNp1z0EKwDAIRFHjjM79b1xqjNBC/u6JINq9zB/Xyi9Bz6E7QKInCUcXMjORAFmUvSkJsthJxQhtJ0NSEAxtVwBmAzju8pyYxOYk3Z9+AB10Aij5lbfDAAAAAElFTkSuQmCC"/>
+  </defs>
+  <g transform="translate(49 58)">
+    <text x="107" y="-20" text-anchor="middle" class="label">普通工作台</text>
+    <use href="#slot" x="0" y="0"/><use href="#D" x="9" y="9"/>
+    <use href="#slot" x="72" y="0"/><use href="#S" x="81" y="9"/>
+    <use href="#slot" x="144" y="0"/><use href="#D" x="153" y="9"/>
+    <use href="#slot" x="0" y="72"/><use href="#O" x="9" y="81"/>
+    <use href="#slot" x="72" y="72"/><use href="#X" x="81" y="81"/>
+    <use href="#slot" x="144" y="72"/><use href="#O" x="153" y="81"/>
+    <use href="#slot" x="0" y="144"/><use href="#D" x="9" y="153"/>
+    <use href="#slot" x="72" y="144"/><use href="#E" x="81" y="153"/>
+    <use href="#slot" x="144" y="144"/><use href="#D" x="153" y="153"/>
+    <text x="105" y="248" text-anchor="middle" class="mint">做出幽匿工作台</text>
+  </g>
+  <g transform="translate(337 58)">
+    <text x="107" y="-20" text-anchor="middle" class="label">幽匿工作台</text>
+    <use href="#slot" x="0" y="0"/><use href="#D" x="9" y="9"/>
+    <use href="#slot" x="72" y="0"/>
+    <use href="#slot" x="144" y="0"/><use href="#D" x="153" y="9"/>
+    <use href="#slot" x="0" y="72"/>
+    <use href="#slot" x="72" y="72"/><use href="#N" x="81" y="81"/>
+    <use href="#slot" x="144" y="72"/>
+    <use href="#slot" x="0" y="144"/><use href="#D" x="9" y="153"/>
+    <use href="#slot" x="72" y="144"/>
+    <use href="#slot" x="144" y="144"/><use href="#D" x="153" y="153"/>
+    <text x="105" y="248" text-anchor="middle" class="mint">做出钻石晶格</text>
+  </g>
+</svg>

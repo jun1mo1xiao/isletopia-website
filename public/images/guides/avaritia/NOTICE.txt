@@ -1,0 +1,18 @@
+Isletopia Avaritia upstream resource conversion
+
+Artwork source: SpitefulFox/Avaritia, Avaritia1.13 for Minecraft1.7.10,
+commit bed50cc7ed4144a2c68648eee606177635bae7c8.
+Repository: https://github.com/SpitefulFox/Avaritia
+Official project license: https://www.curseforge.com/minecraft/mc-mods/avaritia/license
+The official author-controlled project publishes the MIT license. Its source
+repository does not contain a root LICENSE file. LICENSE-Avaritia-1.7.10.txt
+preserves the published license wording, including its unfilled copyright
+placeholders; no year or holder has been invented for that license text.
+The source mcmod.info names SpitefulFox and TTFTCUTS as authors, and credits
+Vazkii, Greg, brandon3055, vswe and Algorithm.
+
+The website uses original item and block textures from the server resource
+pack and static workshop and machine views rendered from the pack's models.
+Isletopia conversion and additional model layouts: LICENSE-Isletopia-converter.txt.
+Recipe data: Nova-Committee/Re-Avaritia, commit 52b157a1211dcf3ea41be6545c50a4fda06d6aab,
+https://github.com/Nova-Committee/Re-Avaritia (LICENSE-Re-Avaritia.txt).
