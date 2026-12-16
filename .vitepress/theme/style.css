@@ -492,6 +492,7 @@ html.home-over-video .VPNavAppearance .icon [class^='vpi-'] {
 }
 
 .vp-doc p > img[src*="/images/guides/"] {
+  margin: 0;
   width: 100%;
   height: auto;
   border-radius: 12px;
@@ -499,8 +500,60 @@ html.home-over-video .VPNavAppearance .icon [class^='vpi-'] {
 
 .vp-doc p > img[src*="/images/guides/"] + em {
   display: block;
-  margin-top: -8px;
+  margin-top: 6px;
   font-size: 13px;
   color: var(--vp-c-text-2);
   font-style: normal;
+}
+
+.vp-doc .guide-cards ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-doc .guide-cards ul > li {
+  margin: 0;
+}
+
+.vp-doc .guide-cards a {
+  display: block;
+  height: 100%;
+  padding: 0 14px 14px;
+  overflow: hidden;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+.vp-doc .guide-cards img {
+  display: block;
+  max-width: none;
+  width: calc(100% + 28px);
+  height: auto;
+  aspect-ratio: 2.4;
+  object-fit: cover;
+  margin: 0 -14px 10px;
+}
+
+.vp-doc .guide-cards strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--vp-c-text-1);
+  font-size: 17px;
+}
+
+.vp-doc .guide-cards a:is(:hover, :focus-visible) {
+  border-color: var(--vp-c-brand-1);
+}
+
+.vp-doc .guide-cards a:is(:hover, :focus-visible) strong {
+  color: var(--vp-c-brand-1);
 }
