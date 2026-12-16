@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 398" role="img">
+  <title>刷石槽剖面，左放水，第二格多挖一层接水，第三格出圆石，右放岩浆</title>
+  <style>
+    text {font-size: 22px; font-weight: 500; font-family: system-ui, sans-serif; fill: #e6f2ff}
+    .label {font-weight: 700; fill: #fff}
+    .tip {font-size: 19px; fill: #b9d1e3}
+    .sun {font-weight: 700; fill: #ffdc8b}
+    .mint {font-weight: 700; fill: #8ee5c9}
+    image {image-rendering: optimizeSpeed; image-rendering: pixelated}
+  </style>
+  <rect width="600" height="398" rx="16" fill="#142e42"/>
+  <defs>
+    <image id="dirt" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAFVBMVEV5VTq5hVyHh4eWbEpsbGx0WERZPSk6VlZqAAAAa0lEQVR42gXBwQnDQAxFwSd+0FnLgs8+5SyjsA2kgZQgY9j+S8gMM61oM9R6W85NeBDs4BPLSpbk9bBeary02zGC02JIMIpVFCm5kkbtDUPIYt5HnaQuffNxPCuAgfiVH1bk7T5EkTPPovwPGbIOYwnMHcMAAAAASUVORK5CYII="/>
+    <image id="stone" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAElBMVEW1tbWmpqaIh4hubW1hYWFSUlLm8qFQAAAAcUlEQVR42gVAARGDMAz8MAMjh4CSLwIWIgDSIGAD/1p2iPk5pTfFOW3QLR3nGrrGQxSLTL1wp2TJ3PF6W/yaOjSV9eEB2y3a4omQPSerG4f6biMXkP0a8X2DMdpytQkuIWuY49CuziJmclhoIcsjUvgH41gVHD61kt4AAAAASUVORK5CYII="/>
+    <g id="wall"><use href="#dirt" transform="scale(1.66)"/></g>
+  </defs>
+  <text x="300" y="38" text-anchor="middle" class="label">刷石槽剖面 · 两侧也要围好</text>
+  <g transform="translate(54 90)">
+    <text x="92" y="-10">水源</text>
+    <text x="169" y="-10">水流</text>
+    <text x="245" y="-10" class="mint">出石口</text>
+    <text x="330" y="-10" class="sun">岩浆源</text>
+    <path d="M82 0h161v162h-79V79H82z" fill="#298dc3"/>
+    <path d="M107 39h92v87m-16-16l16 16 16-16" fill="none" stroke="#a6eafa" stroke-width="6"/>
+    <path d="M328 0h79v79h-79z" fill="#e36d27"/>
+    <path d="M392 39h-50l15-15m-15 15l15 15" stroke="#ffde93" stroke-width="6" fill="none"/>
+    <use href="#stone" transform="translate(246) scale(1.66)"/>
+    <rect x="246" y="0" width="79" height="79" stroke="#7bf0be" stroke-width="4" fill="none"/>
+    <use href="#wall" x="0" y="0"/><use href="#wall" x="410" y="0"/>
+    <use href="#wall" x="0" y="82"/><use href="#wall" x="82" y="82"/><use href="#wall" x="246" y="82"/><use href="#wall" x="328" y="82"/><use href="#wall" x="410" y="82"/>
+    <use href="#wall" x="0" y="164"/><use href="#wall" x="82" y="164"/><use href="#wall" x="164" y="164"/><use href="#wall" x="246" y="164"/><use href="#wall" x="328" y="164"/><use href="#wall" x="410" y="164"/>
+  </g>
+  <text x="300" y="374" text-anchor="middle">第二格多挖一层，等水流向下再放岩浆</text>
+</svg>

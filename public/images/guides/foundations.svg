@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 252" role="img">
+  <title>L 形重铺区和向外搭建的通道与仓库</title>
+  <style>
+    text {font-size: 22px; font-weight: 500; font-family: system-ui, sans-serif; fill: #e6f2ff}
+    .label {font-weight: 700; fill: #fff}
+    .tip {font-size: 19px; fill: #b9d1e3}
+    .sun {font-weight: 700; fill: #ffdc8b}
+    .mint {font-weight: 700; fill: #8ee5c9}
+    image {image-rendering: optimizeSpeed; image-rendering: pixelated}
+  </style>
+  <rect width="600" height="252" rx="16" fill="#142e42"/>
+  <defs>
+    <rect id="x" width="24" height="24" rx="3" fill="#cd803f"/>
+    <rect id="p" width="24" height="24" rx="3" fill="#9cbdcc"/>
+    <rect id="b" width="24" height="24" rx="3" fill="#4aa996"/>
+  </defs>
+  <g transform="translate(22 22)">
+    <use href="#x" x="0" y="0"/><use href="#x" x="26" y="0"/><use href="#x" x="52" y="0"/><use href="#x" x="78" y="0"/><use href="#b" x="208" y="0"/><use href="#b" x="234" y="0"/><use href="#b" x="260" y="0"/><use href="#b" x="286" y="0"/>
+    <use href="#x" x="0" y="26"/><use href="#x" x="26" y="26"/><use href="#x" x="52" y="26"/><use href="#x" x="78" y="26"/><use href="#b" x="208" y="26"/><use href="#b" x="234" y="26"/><use href="#b" x="260" y="26"/><use href="#b" x="286" y="26"/>
+    <use href="#x" x="0" y="52"/><use href="#x" x="26" y="52"/><use href="#x" x="52" y="52"/><use href="#x" x="78" y="52"/><use href="#b" x="208" y="52"/><use href="#b" x="234" y="52"/><use href="#b" x="260" y="52"/><use href="#b" x="286" y="52"/>
+    <use href="#x" x="0" y="78"/><use href="#x" x="26" y="78"/><use href="#x" x="52" y="78"/><use href="#x" x="78" y="78"/><use href="#b" x="208" y="78"/><use href="#b" x="234" y="78"/><use href="#b" x="260" y="78"/><use href="#b" x="286" y="78"/>
+    <use href="#x" x="0" y="104"/><use href="#x" x="26" y="104"/><use href="#x" x="52" y="104"/><use href="#x" x="78" y="104"/><use href="#x" x="104" y="104"/><use href="#x" x="130" y="104"/><use href="#x" x="156" y="104"/><use href="#x" x="182" y="104"/><use href="#p" x="260" y="104"/><use href="#p" x="286" y="104"/>
+    <use href="#x" x="0" y="130"/><use href="#x" x="26" y="130"/><use href="#x" x="52" y="130"/><use href="#x" x="78" y="130"/><use href="#x" x="104" y="130"/><use href="#x" x="130" y="130"/><use href="#x" x="156" y="130"/><use href="#x" x="182" y="130"/><use href="#p" x="208" y="130"/><use href="#p" x="234" y="130"/><use href="#p" x="260" y="130"/><use href="#p" x="286" y="130"/>
+    <use href="#x" x="0" y="156"/><use href="#x" x="26" y="156"/><use href="#x" x="52" y="156"/><use href="#x" x="78" y="156"/><use href="#x" x="104" y="156"/><use href="#x" x="130" y="156"/><use href="#x" x="156" y="156"/><use href="#x" x="182" y="156"/>
+    <use href="#x" x="0" y="182"/><use href="#x" x="26" y="182"/><use href="#x" x="52" y="182"/><use href="#x" x="78" y="182"/><use href="#x" x="104" y="182"/><use href="#x" x="130" y="182"/><use href="#x" x="156" y="182"/><use href="#x" x="182" y="182"/>
+    <path d="M0 0h102v104h104v102H0z" fill="none" stroke="#ffce76" stroke-width="3"/>
+    <g transform="translate(232 29)">
+      <rect width="52" height="42" rx="3" fill="#dfa94b" stroke="#472b20" stroke-width="4"/>
+      <path d="M0 16h52" stroke="#472b20" stroke-width="4"/>
+      <rect x="21" y="12" width="10" height="15" fill="#ece6d8"/>
+    </g>
+  </g>
+  <text x="360" y="46" class="label">从上往下看</text>
+  <text x="360" y="88" class="sun">橙色 · 开局地基</text>
+  <text x="360" y="117" class="tip">每层 48 格，共 4 层</text>
+  <text x="360" y="145" class="tip">箱子也会被覆盖</text>
+  <text x="360" y="189" class="mint">绿色 · 自建仓库</text>
+  <text x="360" y="217" class="tip">用一条小路连回岛上</text>
+</svg>

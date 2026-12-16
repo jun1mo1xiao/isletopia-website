@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 242" role="img">
+  <title>示例平台，先开左上角的箱子，再拿右下角的原木</title>
+  <style>
+    text {font-size: 22px; font-weight: 500; font-family: system-ui, sans-serif; fill: #e6f2ff}
+    .label {font-weight: 700; fill: #fff}
+    .tip {font-size: 19px; fill: #b9d1e3}
+    .sun {font-weight: 700; fill: #ffdc8b}
+    .mint {font-weight: 700; fill: #8ee5c9}
+    image {image-rendering: optimizeSpeed; image-rendering: pixelated}
+  </style>
+  <rect width="600" height="242" rx="16" fill="#142e42"/>
+  <defs>
+    <rect id="s" width="64" height="64" rx="3" fill="#8e9baa"/>
+    <rect id="d" width="64" height="64" rx="3" fill="#916747"/>
+    <rect id="p" width="64" height="64" rx="3" fill="#b79c6a"/>
+    <rect id="b" width="64" height="64" rx="3" fill="#d7cb99"/>
+    <rect id="l" width="64" height="64" rx="3" fill="#825637"/>
+    <rect id="c" width="64" height="64" rx="3" fill="#d4943c"/>
+  </defs>
+  <g transform="translate(22 22)">
+    <use href="#c" x="0" y="0"/><use href="#s" x="66" y="0"/><use href="#d" x="132" y="0"/>
+    <use href="#p" x="0" y="66"/><use href="#d" x="66" y="66"/><use href="#b" x="132" y="66"/>
+    <use href="#s" x="0" y="132"/><use href="#d" x="66" y="132"/><use href="#l" x="132" y="132"/>
+    <path d="M1 25h62" stroke="#4a2b1b" stroke-width="6"/>
+    <path d="M26 19h12v21H26z" fill="#ece6d8"/>
+    <path d="M139 139h50v50h-50z" fill="#c9a06a"/>
+    <path d="M145 145h38v38h-38zM155 155h18v18h-18z" fill="none" stroke="#987344" stroke-width="4"/>
+    <path d="M49 50L139 139m0-23v23h-23" fill="none" stroke="#ffec9f" stroke-width="5"/>
+  </g>
+  <text x="246" y="46" class="label">示例 · 箱子和原木同时出现</text>
+  <text x="246" y="90" class="sun">先开箱，把战利品拿走</text>
+  <text x="246" y="122" class="tip">开盖不会换掉其他八格</text>
+  <text x="246" y="169" class="mint">再挖右下角的原木</text>
+  <text x="246" y="201" class="tip">九格一起换，箱子也会消失</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 284" role="img">
+  <title>8×8 草地内的 5×5 鸡舍，栅栏门朝向走道，右侧安排一小块田</title>
+  <style>
+    text {font-size: 22px; font-weight: 500; font-family: system-ui, sans-serif; fill: #e6f2ff}
+    .label {font-weight: 700; fill: #fff}
+    .tip {font-size: 19px; fill: #b9d1e3}
+    .sun {font-weight: 700; fill: #ffdc8b}
+    .mint {font-weight: 700; fill: #8ee5c9}
+    image {image-rendering: optimizeSpeed; image-rendering: pixelated}
+  </style>
+  <rect width="600" height="284" rx="16" fill="#142e42"/>
+  <defs>
+    <rect id="g" width="28" height="28" rx="3" fill="#689352"/>
+    <rect id="f" width="28" height="28" rx="3" fill="#deb170"/>
+    <rect id="m" width="28" height="28" rx="3" fill="#ffe7a3"/>
+    <rect id="t" width="28" height="28" rx="3" fill="#9d673e"/>
+    <rect id="w" width="28" height="28" rx="3" fill="#52bede"/>
+  </defs>
+  <g transform="translate(22 22)">
+    <use href="#g" x="0" y="0"/><use href="#g" x="30" y="0"/><use href="#g" x="60" y="0"/><use href="#g" x="90" y="0"/><use href="#g" x="120" y="0"/><use href="#g" x="150" y="0"/><use href="#g" x="180" y="0"/><use href="#g" x="210" y="0"/>
+    <use href="#g" x="0" y="30"/><use href="#f" x="30" y="30"/><use href="#f" x="60" y="30"/><use href="#f" x="90" y="30"/><use href="#f" x="120" y="30"/><use href="#f" x="150" y="30"/><use href="#g" x="180" y="30"/><use href="#g" x="210" y="30"/>
+    <use href="#g" x="0" y="60"/><use href="#f" x="30" y="60"/><use href="#g" x="60" y="60"/><use href="#g" x="90" y="60"/><use href="#g" x="120" y="60"/><use href="#f" x="150" y="60"/><use href="#t" x="180" y="60"/><use href="#g" x="210" y="60"/>
+    <use href="#g" x="0" y="90"/><use href="#f" x="30" y="90"/><use href="#g" x="60" y="90"/><use href="#g" x="90" y="90"/><use href="#g" x="120" y="90"/><use href="#f" x="150" y="90"/><use href="#w" x="180" y="90"/><use href="#g" x="210" y="90"/>
+    <use href="#g" x="0" y="120"/><use href="#f" x="30" y="120"/><use href="#g" x="60" y="120"/><use href="#g" x="90" y="120"/><use href="#g" x="120" y="120"/><use href="#f" x="150" y="120"/><use href="#t" x="180" y="120"/><use href="#g" x="210" y="120"/>
+    <use href="#g" x="0" y="150"/><use href="#f" x="30" y="150"/><use href="#f" x="60" y="150"/><use href="#m" x="90" y="150"/><use href="#f" x="120" y="150"/><use href="#f" x="150" y="150"/><use href="#t" x="180" y="150"/><use href="#g" x="210" y="150"/>
+    <use href="#g" x="0" y="180"/><use href="#g" x="30" y="180"/><use href="#g" x="60" y="180"/><use href="#g" x="90" y="180"/><use href="#g" x="120" y="180"/><use href="#g" x="150" y="180"/><use href="#g" x="180" y="180"/><use href="#g" x="210" y="180"/>
+    <use href="#g" x="0" y="210"/><use href="#g" x="30" y="210"/><use href="#g" x="60" y="210"/><use href="#g" x="90" y="210"/><use href="#g" x="120" y="210"/><use href="#g" x="150" y="210"/><use href="#g" x="180" y="210"/><use href="#g" x="210" y="210"/>
+    <path d="M95 170h18v8H95z" fill="#604126"/>
+    <defs><g id="hen">
+      <rect width="19" height="18" rx="2" fill="#fff"/>
+      <path d="M2 6h4m7 0h4" stroke="#142e42" stroke-width="4"/>
+      <path d="M4 11h11" stroke="#eba43e" stroke-width="5"/>
+      <path d="M7 16h5" stroke="#ed4537" stroke-width="5"/>
+    </g></defs>
+    <use href="#hen" x="70" y="73"/><use href="#hen" x="116" y="73"/>
+    <use href="#hen" x="70" y="111"/><use href="#hen" x="116" y="111"/>
+  </g>
+  <text x="288" y="45" class="label">第一间鸡舍 · 俯视</text>
+  <text x="288" y="87" class="mint">把四只鸡引到中间</text>
+  <text x="288" y="119" class="tip">圈内 3×3，外圈 5×5</text>
+  <text x="288" y="151" class="tip">15 段栅栏和 1 扇门</text>
+  <text x="288" y="193" class="sun">关上门再种麦子</text>
+  <text x="288" y="225" class="tip">靠栏挖低一格放水</text>
+  <text x="288" y="253" class="tip">两旁锄地，留 2 粒种子喂鸡</text>
+</svg>
