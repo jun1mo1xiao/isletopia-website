@@ -60,7 +60,7 @@ export const SIDEBAR: DefaultTheme.Sidebar = {
         { text: '假日群岛', link: '/wiki/岛屿特性/假日群岛' },
         { text: '海洋世界', link: '/wiki/岛屿特性/海洋世界' },
         { text: '鸡因空岛 · 基因鸡育种', link: '/wiki/岛屿特性/基因鸡' },
-        { text: '凡家物语', link: '/wiki/岛屿特性/凡家物语' },
+        { text: '凡家物语（MCA）', link: '/wiki/岛屿特性/凡家物语' },
         { text: '农夫乐事', link: '/wiki/岛屿特性/农夫乐事' },
         { text: '千古乐事', link: '/wiki/岛屿特性/千古乐事' },
         { text: '四季钓鱼（Tide）', link: '/wiki/岛屿特性/四季钓鱼' },

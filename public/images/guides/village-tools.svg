@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" role="img">
+  <title>村庄蓝图和口哨的工作台摆法</title>
+  <style>
+    text {font-size: 22px; font-weight: 500; font-family: system-ui, sans-serif; fill: #e6f2ff}
+    .label {font-weight: 700; fill: #fff}
+    .tip {font-size: 19px; fill: #b9d1e3}
+    .sun {font-weight: 700; fill: #ffdc8b}
+    .mint {font-weight: 700; fill: #8ee5c9}
+    image {image-rendering: optimizeSpeed; image-rendering: pixelated}
+  </style>
+  <rect width="600" height="330" rx="16" fill="#142e42"/>
+  <defs>
+    <rect id="slot" width="66" height="66" rx="6" fill="#3b5568"/>
+    <image id="p" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAFVBMVEUAAACurq7W1tbp6uv8/PLBwcGHh4cmBvGHAAAAAXRSTlMAQObYZgAAAEZJREFUeNqVjzkSgDAMA3U4+v+TGQJMHCrYTrtujB+Qr21xy6oyW64TZeULZm65bsRsuzwv8hgrQDNOgGU8gkU0EnSS7z8eqkoBXX1zFmAAAAAASUVORK5CYII="/>
+    <image id="b" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAHlBMVEUAAAALNHtcgNc0XsMUSZoFJGOKbleZh12wpns4HhvVXUuiAAAAAXRSTlMAQObYZgAAAFZJREFUeNqtyLERwjAUQDE9myb7D5sC4s8dM6BS/qYCCIqZDELBZIZNJa3AQpNmppDWlBNNvZdXKxYJXc/gs3l22l1Oc4znJVtcxhmy3cKvxnIj4MINvhz9HzoIOrlgAAAAAElFTkSuQmCC"/>
+    <image id="i" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAAAAAA6mKC9AAAAAnRSTlMAAHaTzTgAAABWSURBVHjalc8xEcAwDENRkzKXTgIhCEIjSGbj3sWXXjpG2/ub4mbAX7B5qqrKPLULur51FwPurS46A3aPRGqCR6TtDMjeVGZEQCtIuThFz9YUZF5cfAGg5lJ3ApNkTAAAAABJRU5ErkJggg=="/>
+    <image id="g" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAG1BMVEX+/73//ZD/7E/+4Ej/2D71zCf5vSPTljLMjidMMDrkAAAAZ0lEQVR42gXBgUEDIAAEsRyi+w9s+Sb3FxlhzvU/x8jx8Xft2sspO8/FXmKe3M6Wyqa5jMqe0+1uyXhOcRFZxdyKTNh2IRPr5TrLc+BTXfGcrI+4eE7xqu3qVdmSufYz2WRbt5qYTL4NpDxhgpbEjAAAAABJRU5ErkJggg=="/>
+  </defs>
+  <g transform="translate(49 58)">
+    <text x="107" y="-20" text-anchor="middle" class="label">村庄蓝图</text>
+    <use href="#slot" x="0" y="0"/><use href="#p" x="9" y="9"/>
+    <use href="#slot" x="72" y="0"/><use href="#p" x="81" y="9"/>
+    <use href="#slot" x="144" y="0"/><use href="#p" x="153" y="9"/>
+    <use href="#slot" x="0" y="72"/><use href="#p" x="9" y="81"/>
+    <use href="#slot" x="72" y="72"/><use href="#b" x="81" y="81"/>
+    <use href="#slot" x="144" y="72"/><use href="#p" x="153" y="81"/>
+    <use href="#slot" x="0" y="144"/><use href="#p" x="9" y="153"/>
+    <use href="#slot" x="72" y="144"/><use href="#p" x="81" y="153"/>
+    <use href="#slot" x="144" y="144"/><use href="#p" x="153" y="153"/>
+    <text x="105" y="248" text-anchor="middle" class="mint">纸 ×8、蓝色染料 ×1</text>
+  </g>
+  <g transform="translate(337 58)">
+    <text x="107" y="-20" text-anchor="middle" class="label">口哨</text>
+    <use href="#slot" x="0" y="0"/><use href="#i" x="9" y="9"/>
+    <use href="#slot" x="72" y="0"/><use href="#g" x="81" y="9"/>
+    <use href="#slot" x="144" y="0"/>
+    <use href="#slot" x="0" y="72"/><use href="#i" x="9" y="81"/>
+    <use href="#slot" x="72" y="72"/><use href="#i" x="81" y="81"/>
+    <use href="#slot" x="144" y="72"/><use href="#i" x="153" y="81"/>
+    <use href="#slot" x="0" y="144"/>
+    <use href="#slot" x="72" y="144"/>
+    <use href="#slot" x="144" y="144"/>
+    <text x="105" y="248" text-anchor="middle" class="mint">铁锭 ×4、金块 ×1</text>
+  </g>
+</svg>

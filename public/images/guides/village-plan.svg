@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 382" role="img">
+  <title>四张床的大宅与小酒馆分开登记，酒馆多放唱片机和烟熏炉，住宅床位只算大宅四张床</title>
+  <style>
+    text {font-size: 22px; font-weight: 500; font-family: system-ui, sans-serif; fill: #e6f2ff}
+    .label {font-weight: 700; fill: #fff}
+    .tip {font-size: 19px; fill: #b9d1e3}
+    .sun {font-weight: 700; fill: #ffdc8b}
+    .mint {font-weight: 700; fill: #8ee5c9}
+    image {image-rendering: optimizeSpeed; image-rendering: pixelated}
+  </style>
+  <rect width="600" height="382" rx="16" fill="#142e42"/>
+  <defs>
+    <pattern id="floor" patternUnits="userSpaceOnUse" width="52" height="50">
+      <rect width="52" height="50" fill="#25465b"/>
+      <path d="M52 0H0V50" fill="none" stroke="#3d5d73" stroke-width="2"/>
+    </pattern>
+    <g id="bed">
+      <rect width="35" height="74" rx="4" fill="#ca5a46"/>
+      <rect y="2" width="35" height="21" rx="3" fill="#fff1d5"/>
+      <path d="M0 69h35" stroke="#9f4636" stroke-width="8"/>
+    </g>
+  </defs>
+  <g transform="translate(26 60)">
+    <text class="label" text-anchor="middle" x="130" y="-21">大宅</text>
+    <rect width="260" height="200" rx="6" fill="url(#floor)" stroke="#bc8757" stroke-width="10"/>
+    <path d="M108 200h44" stroke="#122839" stroke-width="12"/>
+    <path d="M109 201l33-24" stroke="#ffdc8b" stroke-width="7"/>
+    <use href="#bed" x="14" y="12"/><use href="#bed" x="14" y="113"/>
+    <use href="#bed" x="211" y="12"/><use href="#bed" x="211" y="113"/>
+    <path d="M118 129h24v24h-24z" fill="#80f2ca" stroke="#102a3d" stroke-width="3" transform="rotate(45 130 141)"/>
+
+    <text x="130" y="244" text-anchor="middle" class="mint">住宅床位 4 张</text>
+  </g>
+  <g transform="translate(314 60)">
+    <text class="label" text-anchor="middle" x="130" y="-21">小酒馆</text>
+    <rect width="260" height="200" rx="6" fill="url(#floor)" stroke="#bc8757" stroke-width="10"/>
+    <path d="M108 200h44" stroke="#122839" stroke-width="12"/>
+    <path d="M109 201l33-24" stroke="#ffdc8b" stroke-width="7"/>
+    <use href="#bed" x="14" y="12"/><use href="#bed" x="14" y="113"/>
+    <use href="#bed" x="211" y="12"/><use href="#bed" x="211" y="113"/>
+    <path d="M118 129h24v24h-24z" fill="#80f2ca" stroke="#102a3d" stroke-width="3" transform="rotate(45 130 141)"/>
+    <rect x="70" y="13" width="48" height="48" rx="5" fill="#9c5c41" stroke="#602f24" stroke-width="3"/>
+    <circle cx="94" cy="37" r="18" fill="#162534"/><circle cx="94" cy="37" r="6" fill="#edc563"/>
+    <rect x="141" y="13" width="48" height="48" rx="5" fill="#827969" stroke="#3c332a" stroke-width="3"/>
+    <path d="M149 21h32v32h-32z" fill="#494343"/><path d="M154 26h22v22h-22z" fill="#25282b"/>
+    <text x="130" y="244" text-anchor="middle" class="mint">另放唱片机和烟熏炉</text>
+  </g>
+  <text x="300" y="353" text-anchor="middle" class="tip">俯视示意 · 绿菱形处留空，站在屋内用蓝图登记</text>
+</svg>

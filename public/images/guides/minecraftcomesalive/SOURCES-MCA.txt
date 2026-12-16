@@ -1,0 +1,28 @@
+Minecraft Comes Alive Reborn (MCA)
+https://github.com/Luke100000/minecraft-comes-alive/tree/1349336790f6286388b956ca7f067744e5f3ea0d
+Copyright the MCA contributors. Licensed under GPL-3.0, see LICENSE-MCA.txt.
+
+MCA credits include Cleora, WildBamaBoy, SheWolfDeadly, ntzrmtthihu777, ko2fan,
+Akjosch, Innectic, Sollace, CDAGaming and the other artists, translators and
+contributors listed in common/src/main/resources/assets/mca/api/supporters
+in the above source tree.
+
+Isletopia adaptation, 2026-12-12:
+* Item, block and entity textures, item animations, models, villager voices
+  and Reaper sounds are from common/src/main/resources/assets/mca. Namespaces,
+  generated item definitions and sound event selection target the server pack.
+* The oak crib model adapts the geometry and texture layout of
+  common/src/main/java/net/conczin/mca/client/model/CribEntityModel.java
+  to fit one block. Its recipes are based on common/src/generated/resources.
+* Skin, face, hair and clothing layers from assets/mca/skins are selected,
+  tinted and composited for the in-game character appearances.
+* Villager dialogue, gift data and recipes are adapted from the same revision
+  for the server-side interaction and island systems.
+* The books in mca/books.json adapt the Chinese translations in
+  assets/mca_books/lang/zh_cn.json and assets/mca/lang/zh_cn.json, credits
+  from assets/mca/api/supporters and the book definitions in ItemsMCA.java.
+  The guides describe gameplay on Isletopia. Book decorations come from
+  assets/mca/textures/gui/scribbles and Sirben voices from
+  assets/mca/sounds/villager/sirben.
+
+Adapted MCA resources retain the GPL-3.0 license.
