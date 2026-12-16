@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 288" role="img">
+  <title>粘液科技的两台入门机器，工作台下方放发射器，洗矿机从下往上为炼药锅、橡木栅栏和发射器</title>
+  <style>
+    text {font-size: 22px; font-weight: 500; font-family: system-ui, sans-serif; fill: #e6f2ff}
+    .label {font-weight: 700; fill: #fff}
+    .tip {font-size: 19px; fill: #b9d1e3}
+    .sun {font-weight: 700; fill: #ffdc8b}
+    .mint {font-weight: 700; fill: #8ee5c9}
+    image {image-rendering: optimizeSpeed; image-rendering: pixelated}
+  </style>
+  <rect width="600" height="288" rx="16" fill="#142e42"/>
+  <defs>
+    <image id="bench" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAANlBMVEX////Y2Ni1tbXCnWK4lF+vj1WfhE2WdEF+YjdnUCxzOSBLKxhBIw44IRYoHgsbFg0ZFAwRDggy6vjwAAAAjklEQVR42gXBW1bDAAxDwSvZKSfAB/vfJtDmaXVGP/8Jn7dIPUHfJnLvBbVZMoZkZrN3IYamCZKxCi6as27AnHy91qHRrEdkDCtD4zgEwh80TQVLZskmTHPwGMYcABfG83vFdvkBxkTEgpAwNEuC1FRU+0JzTxDmpO4cH02QiRHRAo2UkQBJQMeIpNKKIG8DCkhY9AxuRwAAAABJRU5ErkJggg=="/>
+    <image id="drop" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAKlBMVEVQTk5oaGh3d3ddW1uRkZGdnZ2oqKiwsLDFxcUhISEQEBB/f3+FhYU8OzvEJDKrAAAAjUlEQVR42k2PQRIEMQgC0YA6k/H/392Y01JFF3ADox53H09bZm6fHx6vGZxr2fo4kwOw76ta7pcG4KTMcr9cjXarRJodlJ0BxqSxihMW0F6hSjJLUd5oOyH5vpGhMgCRt79P5YkApEg97zOD1GgFlXu6GASaCimqJEoEsClSQR5yA7ivfO895wz/9xsAfoleBPNaM0/rAAAAAElFTkSuQmCC"/>
+    <image id="pot" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAGFBMVEVPT09JSEg/PkI0NDgtLTJdXV1nYWFZWFhHwM2wAAAAYElEQVR42gXBsQ0CMAAEMV+EyP7jpuGxw2XIQxkQ0Mcgg3TIhjI6swvefSmud9eE54ivJg/CBe+up5ztehde/ZK2i3fGQmgwup5jtH6u7iuZzHaTCmyzTqvAtnaOAijnD9kjMzbORPUEAAAAAElFTkSuQmCC"/>
+    <image id="wood" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAFVBMVEW4lF+vj1WfhE1nUCx+YjeWdEHCnWJT722OAAAAaUlEQVR42gXBgRHAMAyEMKCX339jVwLZtrFt4wH6ElAoBMQqhec75A45Dw/WtrUNDQSzlwJIifoArb6sT6++SmBDt23bCASwMusxtEq1yA/lDvQ4YLFB2xobCmWBqFhiD6zq+9KKL0P9AbiHDNWkCjANAAAAAElFTkSuQmCC"/>
+    <clipPath id="post"><path d="M18 0h12v48H18z"/></clipPath>
+  </defs>
+  <path d="M300 22v264" stroke="#476276" stroke-width="2"/>
+  <text x="150" y="44" text-anchor="middle" class="label">增强型工作台</text>
+  <text x="450" y="44" text-anchor="middle" class="label">洗矿机</text>
+  <g transform="translate(24 73) scale(1.28)">
+    <use href="#bench" y="48"/><use href="#drop" y="96"/>
+    <use href="#drop" x="235"/><use href="#pot" x="235" y="96"/>
+    <g transform="translate(235 48)"><use href="#wood" clip-path="url(#post)"/></g>
+  </g>
+  <text x="100" y="176" class="mint">右键工作台</text>
+  <text x="100" y="225" class="tip">发射器里摆配方</text>
+  <text x="398" y="111" class="tip">发射器里放筛矿</text>
+  <text x="398" y="176" class="mint">右键橡木栅栏</text>
+  <text x="398" y="225" class="tip">炼药锅打底</text>
+  <path d="M18 259H280m40 0h262" stroke="#8c9eac" stroke-width="4"/>
+</svg>
