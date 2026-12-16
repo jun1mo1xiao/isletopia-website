@@ -451,6 +451,7 @@ html.home-over-video .VPNavAppearance .icon [class^='vpi-'] {
   display: inline-block;
   width: 32px;
   height: 32px;
+  margin: 0;
   object-fit: cover;
   object-position: top;
   image-rendering: pixelated;
@@ -488,4 +489,18 @@ html.home-over-video .VPNavAppearance .icon [class^='vpi-'] {
   width: 48px;
   height: 48px;
   margin-bottom: 8px;
+}
+
+.vp-doc p > img[src*="/images/guides/"] {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.vp-doc p > img[src*="/images/guides/"] + em {
+  display: block;
+  margin-top: -8px;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  font-style: normal;
 }

@@ -1,0 +1,18 @@
+千古乐事 / Immortalers Delight
+https://github.com/Renyigesai/immortalers_delight
+Revision 540597569f8aed4c102b25d78782abdfc379d7d8
+Version 1.20.1-forge-1.2.3
+Authors listed in gradle.properties: Komeiji_Hako, Renyigesai, babel491734,
+ShangguanXi, everstone09
+
+The upstream LICENSE reads “MIT License” and gradle.properties declares MIT.
+The standard terms are included in LICENSE.txt.
+
+Isletopia uses selected artwork, models, Chinese display names, item and
+food data, recipes and crop data from this revision. Model paths, recipes,
+placement, item properties, processing and effects are adapted for the
+server and vanilla clients. The original mod is not required by clients.
+
+Upstream sources include src/main/resources/assets/immortalers_delight,
+src/generated/resources/assets/immortalers_delight, data under both
+resource trees and src/main/java/com/renyigesai/immortalers_delight/init.

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" role="img">
+  <title>炉灶与厨锅的工作台摆法，前者用红砖块，后者用单块红砖</title>
+  <style>
+    text {font-size: 22px; font-weight: 500; font-family: system-ui, sans-serif; fill: #e6f2ff}
+    .label {font-weight: 700; fill: #fff}
+    .tip {font-size: 19px; fill: #b9d1e3}
+    .sun {font-weight: 700; fill: #ffdc8b}
+    .mint {font-weight: 700; fill: #8ee5c9}
+    image {image-rendering: optimizeSpeed; image-rendering: pixelated}
+  </style>
+  <rect width="600" height="330" rx="16" fill="#142e42"/>
+  <defs>
+    <rect id="slot" width="66" height="66" rx="6" fill="#3b5568"/>
+    <image id="i" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAAAAAA6mKC9AAAAAnRSTlMAAHaTzTgAAABWSURBVHjalc8xEcAwDENRkzKXTgIhCEIjSGbj3sWXXjpG2/ub4mbAX7B5qqrKPLULur51FwPurS46A3aPRGqCR6TtDMjeVGZEQCtIuThFz9YUZF5cfAGg5lJ3ApNkTAAAAABJRU5ErkJggg=="/>
+    <image id="b" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAGFBMVEUAAAAtFhB/PiyORjG3WkDHYkVhLyJJIxlaONp/AAAAAXRSTlMAQObYZgAAAEhJREFUeNqVzzEOADEIA0Fsw/n/Pz5Fgigps924gnjJvmUlL614ahZX7qrEsKq1SISlGrEHjcgPYUq5iYi1ZAt9BbM12cDDiz8WIwH1aYLtbwAAAABJRU5ErkJggg=="/>
+    <image id="B" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAG1BMVEV8RTaplI2ihn3GaFGxYk2LbmebVkOPUD9zPzGgdN/HAAAAbklEQVR42k2OQRLEIAzDRCBO/v/iHaelszkgLrLNOcq99zlH4RepgpKGkqB7dVfRHV1AZqzIzIyHWNf4w4TRCcpHQAlwDg4KPv/5LNzvHRq+O0o+hmDPOr1w7O2/e9Dbvx8GSPrPoQH7l3x+DNYPOiAEBGQstBIAAAAASUVORK5CYII="/>
+    <image id="s" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAY0lEQVR42mMYWsBcU+A/CCtIcP0nS3NbqhoYZwfKgw0hWXNphCJIM4gNNoAczSAaYQCxwNNMlDLNnenq/zXkuCnTDOKTrDnDTw6iGQrIsxkKaGkzQiPUZro7GwFAmkGYrhkMAK9VV54ZoGHrAAAAAElFTkSuQmCC"/>
+    <image id="c" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAM1BMVEUAAAD+/vv566vvzVbfohvCnWK4lF+fhE2YeEnJbAOWdEGRcUJ0WjaxPwBfSitMPSY2Kxv8xuXJAAAAAXRSTlMAQObYZgAAAGJJREFUeNp1j0sOgDAIBe1XsbzS+5/WQjSRGtlMZvI2bL+H1bEUIvh99gWUM8F5Su+iHmd5XEA5hkSQ20stFAJNDHMpe0WImBhapNd6duamsMBdhFszWDgO5qldVxqGu+/XF9Q9BR3Tq8mHAAAAAElFTkSuQmCC"/>
+    <image id="w" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAKlBMVEUAAAD////Y2NioqKiYmJiWlpZagvN4eHhycnJEb+k0X9ouWNMjT8w1NTVOyVFYAAAAAXRSTlMAQObYZgAAAFtJREFUeNptz0sOwCAIBNBWqvzvf90aKKkxzo4XhoTrHI8sI+IzU+RoyiKqhp5gPAbLEDavAybMYnXGG3iEesEMQKcF7gT4AHaggKxUJyDn7DToAb/Ewv7c+fEXrL0ElZIZxT0AAAAASUVORK5CYII="/>
+  </defs>
+  <g transform="translate(49 58)">
+    <text x="107" y="-20" text-anchor="middle" class="label">炉灶</text>
+    <use href="#slot" x="0" y="0"/><use href="#i" x="9" y="9"/>
+    <use href="#slot" x="72" y="0"/><use href="#i" x="81" y="9"/>
+    <use href="#slot" x="144" y="0"/><use href="#i" x="153" y="9"/>
+    <use href="#slot" x="0" y="72"/><use href="#B" x="9" y="81"/>
+    <use href="#slot" x="72" y="72"/>
+    <use href="#slot" x="144" y="72"/><use href="#B" x="153" y="81"/>
+    <use href="#slot" x="0" y="144"/><use href="#B" x="9" y="153"/>
+    <use href="#slot" x="72" y="144"/><use href="#c" x="81" y="153"/>
+    <use href="#slot" x="144" y="144"/><use href="#B" x="153" y="153"/>
+    <text x="105" y="248" text-anchor="middle" class="mint">4 块红砖块</text>
+  </g>
+  <g transform="translate(337 58)">
+    <text x="107" y="-20" text-anchor="middle" class="label">厨锅</text>
+    <use href="#slot" x="0" y="0"/><use href="#b" x="9" y="9"/>
+    <use href="#slot" x="72" y="0"/><use href="#s" x="81" y="9"/>
+    <use href="#slot" x="144" y="0"/><use href="#b" x="153" y="9"/>
+    <use href="#slot" x="0" y="72"/><use href="#i" x="9" y="81"/>
+    <use href="#slot" x="72" y="72"/><use href="#w" x="81" y="81"/>
+    <use href="#slot" x="144" y="72"/><use href="#i" x="153" y="81"/>
+    <use href="#slot" x="0" y="144"/><use href="#i" x="9" y="153"/>
+    <use href="#slot" x="72" y="144"/><use href="#i" x="81" y="153"/>
+    <use href="#slot" x="144" y="144"/><use href="#i" x="153" y="153"/>
+    <text x="105" y="248" text-anchor="middle" class="mint">2 块红砖</text>
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" role="img">
+  <title>魔凝机要用青金石块，做冷饮时另带青金石，瓦斯麦横排可以合成吐司</title>
+  <style>
+    text {font-size: 22px; font-weight: 500; font-family: system-ui, sans-serif; fill: #e6f2ff}
+    .label {font-weight: 700; fill: #fff}
+    .tip {font-size: 19px; fill: #b9d1e3}
+    .sun {font-weight: 700; fill: #ffdc8b}
+    .mint {font-weight: 700; fill: #8ee5c9}
+    image {image-rendering: optimizeSpeed; image-rendering: pixelated}
+  </style>
+  <rect width="600" height="330" rx="16" fill="#142e42"/>
+  <defs>
+    <rect id="slot" width="66" height="66" rx="6" fill="#3b5568"/>
+    <image id="i" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAAAAAA6mKC9AAAAAnRSTlMAAHaTzTgAAABWSURBVHjalc8xEcAwDENRkzKXTgIhCEIjSGbj3sWXXjpG2/ub4mbAX7B5qqrKPLULur51FwPurS46A3aPRGqCR6TtDMjeVGZEQCtIuThFz9YUZF5cfAGg5lJ3ApNkTAAAAABJRU5ErkJggg=="/>
+    <image id="w" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAKlBMVEUAAAD////Y2NioqKiYmJiWlpZagvN4eHhycnJEb+k0X9ouWNMjT8w1NTVOyVFYAAAAAXRSTlMAQObYZgAAAFtJREFUeNptz0sOwCAIBNBWqvzvf90aKKkxzo4XhoTrHI8sI+IzU+RoyiKqhp5gPAbLEDavAybMYnXGG3iEesEMQKcF7gT4AHaggKxUJyDn7DToAb/Ewv7c+fEXrL0ElZIZxT0AAAAASUVORK5CYII="/>
+    <image id="b" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAJ1BMVEUeQoUgSoogUJwmWasZNYQeQHwUMnEdSpU3Z5IxYYsrVo0bNYgcOJAEwKfIAAAAf0lEQVR42h2NUQ5DIQzD7MLYHs39z7sH6UclS3EYNd7U+D31PUdZj2UwQSfDpwpFOvJhYGm0SDhASiDWJr5gq0LYGo5ji9eA5DoIsOmE/vAjECKk9YJQhiQdJ4PzD5G0kwK7Q1JyVySHpFGyKCW3H8DJNwK5UnRR84a5utda6w8vEASZvIqm8gAAAABJRU5ErkJggg=="/>
+    <image id="k" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB0UlEQVR4AWzSTUuUURQH8HMfCmnoxQErSCjHCCIKctMigoyWEfQF2uRHaF2LWvcRbNMXCKJlZBAt2hgUEUSOBQalML4xIoqP/q7eh1k48H/Oueft/7/nThWH/J60O/X0+fEMab4YOA+iGSA5c3WihrETKab+zKXXQyNR34t6fq2O571u+jJyOuTFwOCqTFM0+W02vVtYjkfX5kLyzc/PSV6OfbC5FLcvzMbTT51IbyMhqCRguXMm7l+6UWNScPHkqXh4ZKz+8HtCOigUk7s7OpyVXF9ajGYANsjVB5/Jc/tpV9L0a3Ulnt3sZhWUItuv2GvAAFTsHXMRRn5pcqaICkNdsxlgQSZqkGTBndmXX8cD6/SPXthJWXIzoMgf7v6PwkRyYTTENaYutwOo1dMMUEC+ZWrEJsYWRXwKQMyQygcUg816Hv7M3x0mS+aT/mp7PoEaQypBd8f+eGgrF+t63zrGZPA1gYDnJZ9fmUKBZhKde/31aLeOh+to7vzr5/+BOk1wa/RKTUVWoOnF5tFgvcad/oaaMIiDmUrDyvnjwvdERbNE25csVrMiECebEv4gKtMtSNA+umdbQYUzkMqqA/4gsgIJjSRixI4N62DxYf4uAAAA///KDQkBAAAABklEQVQDAEg6JjAkOchyAAAAAElFTkSuQmCC"/>
+  </defs>
+  <g transform="translate(49 58)">
+    <text x="107" y="-20" text-anchor="middle" class="label">魔凝机</text>
+    <use href="#slot" x="0" y="0"/>
+    <use href="#slot" x="72" y="0"/><use href="#i" x="81" y="9"/>
+    <use href="#slot" x="144" y="0"/>
+    <use href="#slot" x="0" y="72"/><use href="#i" x="9" y="81"/>
+    <use href="#slot" x="72" y="72"/><use href="#w" x="81" y="81"/>
+    <use href="#slot" x="144" y="72"/><use href="#i" x="153" y="81"/>
+    <use href="#slot" x="0" y="144"/><use href="#i" x="9" y="153"/>
+    <use href="#slot" x="72" y="144"/><use href="#b" x="81" y="153"/>
+    <use href="#slot" x="144" y="144"/><use href="#i" x="153" y="153"/>
+    <text x="105" y="248" text-anchor="middle" class="mint">底排中间放青金石块</text>
+  </g>
+  <g transform="translate(337 58)">
+    <text x="107" y="-20" text-anchor="middle" class="label">瓦斯麦吐司</text>
+    <use href="#slot" x="0" y="0"/>
+    <use href="#slot" x="72" y="0"/>
+    <use href="#slot" x="144" y="0"/>
+    <use href="#slot" x="0" y="72"/><use href="#k" x="9" y="81"/>
+    <use href="#slot" x="72" y="72"/><use href="#k" x="81" y="81"/>
+    <use href="#slot" x="144" y="72"/><use href="#k" x="153" y="81"/>
+    <use href="#slot" x="0" y="144"/>
+    <use href="#slot" x="72" y="144"/>
+    <use href="#slot" x="144" y="144"/>
+    <text x="105" y="248" text-anchor="middle" class="mint">3 份瓦斯麦横排</text>
+  </g>
+</svg>
