@@ -1,0 +1,41 @@
+本目录下的家具模型（models/block/*.json）与贴图（textures/block/*.png）
+取自 CraftEngine 项目（https://github.com/Xiao-MoMi/craft-engine ，作者 XiaoMoMi）
+的默认资产 default_assets：
+
+    模型原路径 resourcepack/assets/minecraft/models/item/custom/<name>.json
+    贴图原路径 resourcepack/assets/minecraft/textures/item/custom/<name>.png
+    <name> = wooden_chair / bench / sofa
+
+参考版本：CraftEngine 仓库提交 896d8f02620d8c89571e3231b060f20b5d60b7cd
+（2026-08-30，26.8-78-g896d8f026）与发布包 craft-engine-paper-plugin-26.9.2.jar，
+两者贴图字节一致、模型仅 JSON 排版差异。
+
+授权：CraftEngine 以 GNU General Public License v3.0 发布（见其仓库 LICENSE）。
+本项目同为 GPL-3.0，许可证兼容，可在保留本声明的前提下分发这些资产。
+
+本地修改（仅此一处）：重写模型 JSON 内的纹理引用
+    minecraft:item/custom/<name> → furniture:block/<name>
+模型几何、UV、display 变换与贴图内容均未改动；模型另由 PackContext 生成
+furniture:item/<name> 父级与 item model 定义。
+
+sofa 说明：CE 的 default:sofa 有 12 个状态（facing × shape），本项目第一组
+CustomBlock 样例只取其 straight 形态模型作单 display 表达，inner_left /
+inner_right 拼角形态未移植；模型的 tintindex 保留但 item model 未声明 tints，
+客户端按无染色渲染（CE 的 dye 染色未纳入本引擎），以上均需实机确认。
+
+⚠️ 重新分发本目录资产时必须保留 GPL-3.0 许可证与上述出处声明。
+
+Adorn — https://github.com/Juuxel/Adorn
+Source revision bf725968f65369602ca278d561af4c7cf8617180 (26.2).
+Models under assets/furniture/models/block/adorn, their wood and wool item
+variants, the two candlelit lantern textures, and the corresponding furniture
+crafting patterns are adapted under the MIT license (see LICENSE-Adorn.txt).
+Model namespaces, facing, culling and composite sofa parts are adapted for
+ItemDisplay. Recipe tags use vanilla materials. The lamp uses a torch with
+a smooth stone base in place of a stone torch.
+Regenerate from a checkout of that revision with
+python3 pyscript/import_adorn_furniture.py /path/to/Adorn
+
+官网图册
+classic.png 是上述 CraftEngine 经典家具模型的静态渲染图，沿用 GPL-3.0。
+其余 PNG 按上述 Adorn 模型和游戏内材质绘制，搁架斜撑按架面方向示意。
